@@ -51,7 +51,7 @@ export function trackPhoneClick(phoneLabel: string, phoneNumber: string): void {
   });
 }
 
-export function trackFormSubmit(formType: 'quote' | 'inquiry' | 'booking' | 'emergency'): void {
+export function trackFormSubmit(formType: 'quote' | 'inquiry' | 'booking'): void {
   trackEvent('form_submit', {
     form_type: formType,
   });

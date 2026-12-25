@@ -1,16 +1,16 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { BiohazardService } from '@/content/services';
+import type { FinanceService } from '@/content/services';
 import { SiteImage } from './SiteImage';
 
 interface ServiceCardProps {
-  service: BiohazardService;
+  service: FinanceService;
   index?: number;
 }
 
 export function ServiceCard({ service, index }: ServiceCardProps) {
   const numLabel =
-    typeof index === 'number' ? `SVC / ${String(index + 1).padStart(2, '0')}` : 'IICRC-Compliant';
+    typeof index === 'number' ? `SVC / ${String(index + 1).padStart(2, '0')}` : service.pillar;
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-charcoal/15 bg-white shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1.5 hover:border-teal/50 hover:shadow-[var(--shadow-card-hover)]">
@@ -24,6 +24,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
       <div className="relative p-3 pb-0">
         <SiteImage
           slot={service.imageSlot}
+          src={service.imageSrc}
           alt={service.imageAlt}
           aspectClass="aspect-[16/10]"
           serviceSlug={service.slug}
@@ -36,7 +37,10 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
 
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
-          <h3 className="font-serif text-xl font-bold text-ink transition-colors group-hover:text-teal-deep">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-subtle">
+            {service.pillar}
+          </p>
+          <h3 className="mt-1.5 font-serif text-xl font-bold text-ink transition-colors group-hover:text-teal-deep">
             <Link to={`/services/${service.slug}`} className="focus:outline-none">
               <span className="absolute inset-0 z-0" aria-hidden="true" />
               {service.title}

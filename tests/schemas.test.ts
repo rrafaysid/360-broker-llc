@@ -2,23 +2,21 @@ import { describe, expect, it } from 'vitest';
 import {
   bookingSchema,
   createPaymentSchema,
-  emergencySchema,
   inquirySchema,
   quoteSchema,
 } from '../shared/schemas';
 
 describe('Zod Form Schemas', () => {
-  it('validates a complete quote request', () => {
+  it('validates a complete financing/consultation request', () => {
     const res = quoteSchema.safeParse({
       name: 'Jordan Taylor',
-      phone: '754-224-0742',
+      phone: '(888) 304-8808',
       email: 'jordan@example.com',
       preferredContact: 'phone',
-      serviceType: 'crime-scene-cleanup',
-      urgency: 'emergency',
+      serviceType: 'business-commercial-financing',
+      timeline: 'asap',
       location: 'Miami, FL',
-      propertyType: 'residential',
-      details: 'Need discreet assessment for a residential property.',
+      details: 'Looking to structure commercial expansion financing.',
       consent: true,
       website: '',
     });
@@ -28,24 +26,24 @@ describe('Zod Form Schemas', () => {
   it('rejects quote request when consent is false or honeypot is filled', () => {
     const noConsent = quoteSchema.safeParse({
       name: 'Jordan Taylor',
-      phone: '754-224-0742',
+      phone: '(888) 304-8808',
       email: 'jordan@example.com',
       preferredContact: 'phone',
-      serviceType: 'crime-scene-cleanup',
-      urgency: '24h',
+      serviceType: 'auto-financing',
+      timeline: 'two-weeks',
       location: 'Miami, FL',
-      details: 'Need discreet assessment for a residential property.',
+      details: 'Looking to finance an executive vehicle.',
       consent: false,
     });
     expect(noConsent.success).toBe(false);
 
     const bot = quoteSchema.safeParse({
       name: 'Bot',
-      phone: '754-224-0742',
+      phone: '(888) 304-8808',
       email: 'bot@example.com',
       preferredContact: 'email',
-      serviceType: 'hoarding-cleanup',
-      urgency: 'planning',
+      serviceType: 'personal-loans',
+      timeline: 'exploring',
       location: 'Miami, FL',
       details: 'Spam message longer than ten characters.',
       consent: true,
@@ -54,14 +52,14 @@ describe('Zod Form Schemas', () => {
     expect(bot.success).toBe(false);
   });
 
-  it('validates general inquiry, booking, and emergency schemas', () => {
+  it('validates general inquiry and booking schemas', () => {
     expect(
       inquirySchema.safeParse({
         name: 'Alex Morgan',
         email: 'alex@example.com',
         phone: '',
-        subject: 'Commercial inquiry',
-        message: 'Looking to discuss commercial biohazard readiness.',
+        subject: 'Corporate deal inquiry',
+        message: 'Looking to discuss commercial acquisition brokering.',
         consent: true,
       }).success
     ).toBe(true);
@@ -71,7 +69,7 @@ describe('Zod Form Schemas', () => {
         name: 'Sam Lee',
         phone: '+1 754 224 0742',
         email: 'sam@example.com',
-        division: 'brokerage-financing',
+        division: 'financing',
         preferredDate: '2026-12-10',
         timeWindow: 'morning',
         timeZone: 'EST',
@@ -80,25 +78,16 @@ describe('Zod Form Schemas', () => {
         consent: true,
       }).success
     ).toBe(true);
-
-    expect(
-      emergencySchema.safeParse({
-        name: 'Casey',
-        phone: '754-224-0742',
-        location: 'Fort Lauderdale, FL',
-        description: 'Sewage backup in basement.',
-        consent: true,
-      }).success
-    ).toBe(true);
   });
 
-  it('enforces payment min and max bounds', () => {
+  it('enforces payment type and min/max bounds', () => {
     const schema = createPaymentSchema(5, 5000);
     expect(
       schema.safeParse({
         payerName: 'Client Name',
         email: 'client@example.com',
-        invoiceReference: 'INV-1001',
+        paymentType: 'vehicle-purchase',
+        invoiceReference: 'AGR-1001',
         amountUsd: 250.5,
       }).success
     ).toBe(true);
@@ -107,6 +96,7 @@ describe('Zod Form Schemas', () => {
       schema.safeParse({
         payerName: 'Client Name',
         email: 'client@example.com',
+        paymentType: 'loan-payment',
         invoiceReference: 'INV-1001',
         amountUsd: 2,
       }).success
@@ -116,6 +106,7 @@ describe('Zod Form Schemas', () => {
       schema.safeParse({
         payerName: 'Client Name',
         email: 'client@example.com',
+        paymentType: 'invoice',
         invoiceReference: 'INV-1001',
         amountUsd: 10000,
       }).success

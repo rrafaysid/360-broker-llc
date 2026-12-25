@@ -8,15 +8,15 @@ const distDir = path.join(rootDir, 'dist');
 const ssrDir = path.join(rootDir, 'dist-ssr');
 
 const SERVICE_SLUGS = [
-  'crime-scene-cleanup',
-  'blood-bodily-fluid-cleanup',
-  'unattended-death-cleanup',
-  'hoarding-cleanup',
-  'sewage-contamination-cleanup',
-  'infectious-disease-decontamination',
-  'hazardous-waste-removal',
-  'commercial-biohazard-cleaning',
-  'drywall-cleaning',
+  'auto-financing',
+  'personal-loans',
+  'business-commercial-financing',
+  'payment-services',
+  'auto-sales-rentals',
+  'government-contract-brokering',
+  'real-estate-property-deals',
+  'business-acquisitions',
+  'merchandise-brokering',
 ];
 
 const PUBLIC_ROUTES = [
@@ -24,10 +24,8 @@ const PUBLIC_ROUTES = [
   '/about',
   '/services',
   ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
-  '/brokerage-financing',
-  '/emergency',
+  '/payments',
   '/service-areas',
-  '/reviews',
   '/faq',
   '/contact',
   '/request-quote',
@@ -62,10 +60,11 @@ async function main() {
   }
 
   // Generate sitemap.xml
-  const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://360brokersllc.com').replace(
-    /\/$/,
-    ''
-  );
+  const siteUrl = (
+    process.env.VITE_SITE_URL ||
+    process.env.SITE_URL ||
+    'https://360brokersllc.com'
+  ).replace(/\/$/, '');
   const today = new Date().toISOString().split('T')[0];
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

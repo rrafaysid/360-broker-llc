@@ -1,18 +1,23 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, Loader2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
 import { inquirySchema } from '@shared/schemas';
-import type { ApiErrorResponse, ApiSuccessResponse, InquiryInput } from '@shared/types';
+import type { InquiryInput } from '@shared/types';
 import { trackFormSubmit } from '@/lib/analytics';
+import { sendFormEmail } from '@/lib/email';
 
 export function InquiryForm() {
+  const [searchParams] = useSearchParams();
+  const urlSubject = searchParams.get('subject');
   const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [serverMessage, setServerMessage] = useState('');
 
   const {
     register,
     handleSubmit,
+    setValue,
     reset,
     formState: { errors },
   } = useForm<InquiryInput>({
@@ -21,29 +26,41 @@ export function InquiryForm() {
       name: '',
       email: '',
       phone: '',
-      subject: '',
+      subject: urlSubject === 'payment-sent' ? 'Payment Sent — ACH Bank Transfer' : '',
       message: '',
       consent: false,
       website: '',
     },
   });
 
+  useEffect(() => {
+    if (urlSubject === 'payment-sent') {
+      setValue('subject', 'Payment Sent — ACH Bank Transfer');
+    }
+  }, [urlSubject, setValue]);
+
   async function onSubmit(values: InquiryInput) {
     setSubmitState('submitting');
     setServerMessage('');
     try {
-      const res = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-      });
-      const data = (await res.json()) as ApiSuccessResponse | ApiErrorResponse;
-      if (!res.ok || !data.ok) {
-        throw new Error(!data.ok ? data.error : 'Unable to send message.');
+      if (values.website && values.website.length > 0) {
+        setSubmitState('success');
+        setServerMessage('Thank you for reaching out. Our team will respond shortly.');
+        reset();
+        return;
       }
+
+      await sendFormEmail({
+        from_name: values.name,
+        from_email: values.email,
+        phone: values.phone,
+        subject: values.subject,
+        message: values.message,
+      });
+
       trackFormSubmit('inquiry');
       setSubmitState('success');
-      setServerMessage(data.message);
+      setServerMessage('Thank you for reaching out. Our team will respond shortly.');
       reset();
     } catch (err) {
       setSubmitState('error');
@@ -55,7 +72,7 @@ export function InquiryForm() {
 
   if (submitState === 'success') {
     return (
-      <div role="status" className="rounded-lg border border-teal-deep/30 bg-blue-mist/50 p-6">
+      <div role="status" className="rounded-2xl border border-teal-deep/30 bg-teal-50/60 p-6">
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-teal-deep" aria-hidden="true" />
           <div>
@@ -64,7 +81,7 @@ export function InquiryForm() {
             <button
               type="button"
               onClick={() => setSubmitState('idle')}
-              className="mt-4 min-h-[44px] rounded-md border border-charcoal/25 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-paper"
+              className="mt-4 min-h-[44px] rounded-full border border-charcoal/25 bg-white px-5 py-2 text-sm font-semibold text-ink hover:bg-paper"
             >
               Send Another Message
             </button>
@@ -91,7 +108,7 @@ export function InquiryForm() {
             type="text"
             autoComplete="name"
             {...register('name')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.name && <p className="mt-1 text-xs text-red-soft">{errors.name.message}</p>}
         </div>
@@ -105,7 +122,7 @@ export function InquiryForm() {
             type="email"
             autoComplete="email"
             {...register('email')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.email && <p className="mt-1 text-xs text-red-soft">{errors.email.message}</p>}
         </div>
@@ -119,7 +136,7 @@ export function InquiryForm() {
             type="tel"
             autoComplete="tel"
             {...register('phone')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.phone && <p className="mt-1 text-xs text-red-soft">{errors.phone.message}</p>}
         </div>
@@ -132,7 +149,7 @@ export function InquiryForm() {
             id="inquiry-subject"
             type="text"
             {...register('subject')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.subject && <p className="mt-1 text-xs text-red-soft">{errors.subject.message}</p>}
         </div>
@@ -146,13 +163,13 @@ export function InquiryForm() {
           id="inquiry-message"
           rows={4}
           {...register('message')}
-          className="mt-1.5 w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-charcoal/25 bg-white px-4 py-3 text-base text-ink focus:border-teal-deep focus:outline-none"
         />
         {errors.message && <p className="mt-1 text-xs text-red-soft">{errors.message.message}</p>}
       </div>
 
       <p className="text-xs text-charcoal">
-        Do not include card numbers or sensitive medical details.
+        Do not include payment card numbers, Social Security numbers, or bank account numbers.
       </p>
 
       <div>
@@ -168,7 +185,7 @@ export function InquiryForm() {
       </div>
 
       {submitState === 'error' && (
-        <p role="alert" className="rounded-md bg-red-soft/10 px-4 py-3 text-sm font-medium text-red-soft">
+        <p role="alert" className="rounded-xl bg-red-soft/10 px-4 py-3 text-sm font-medium text-red-soft">
           {serverMessage}
         </p>
       )}
@@ -176,7 +193,7 @@ export function InquiryForm() {
       <button
         type="submit"
         disabled={submitState === 'submitting'}
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-blue-subtle px-6 py-3 text-base font-semibold text-white transition hover:bg-blue-subtle-hover disabled:opacity-60"
+        className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-blue-subtle px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-blue-subtle-hover disabled:opacity-60"
       >
         {submitState === 'submitting' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         <span>{submitState === 'submitting' ? 'Sending...' : 'Send Message'}</span>

@@ -31,11 +31,11 @@ export class ErrorBoundary extends Component<Props, State> {
             We encountered an unexpected page error.
           </h1>
           <p className="mt-4 text-base text-charcoal">
-            If you need immediate assistance, please call our 24/7 line directly or reload the page.
+            If you need immediate assistance, please call our advisory line directly or reload the page.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <PhoneLink className="min-h-[44px] rounded-md bg-red-soft px-5 py-3 text-sm font-semibold text-white hover:bg-red-soft-hover">
-              Call 24/7 Line
+            <PhoneLink className="min-h-[44px] rounded-md bg-teal-deep px-5 py-3 text-sm font-semibold text-white hover:bg-ink-navy">
+              Call Advisory Line
             </PhoneLink>
             <button
               type="button"

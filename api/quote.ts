@@ -30,30 +30,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const data = parsed.data;
     if (data.website && data.website.length > 0) {
-      return sendJson(res, 200, { ok: true, message: 'Quote request received.' });
+      return sendJson(res, 200, { ok: true, message: 'Request received.' });
     }
 
-    const html = buildNotificationHtml('New Custom Quote Request', [
+    const html = buildNotificationHtml('New Financing / Consultation Request', [
       ['Name', data.name],
       ['Phone', data.phone],
       ['Email', data.email],
       ['Preferred Contact', data.preferredContact],
       ['Service / Inquiry', data.serviceType],
-      ['Urgency', data.urgency],
+      ['Timeline', data.timeline],
       ['Location', data.location],
-      ['Property Type', data.propertyType],
       ['Details', data.details],
     ]);
 
     await sendNotificationEmail({
-      subject: `[Quote Request] ${data.serviceType} — ${data.name}`,
+      subject: `[Consultation Request] ${data.serviceType} — ${data.name}`,
       html,
       replyTo: data.email,
     });
 
     return sendJson(res, 200, {
       ok: true,
-      message: 'Thank you. Your custom quote request has been sent to our team.',
+      message: 'Thank you. Your financing or consultation request has been sent to our team.',
     });
   } catch (err) {
     console.error('Quote API error:', err);

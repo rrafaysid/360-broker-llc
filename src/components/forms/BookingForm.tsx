@@ -3,8 +3,9 @@ import { CheckCircle2, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { bookingSchema } from '@shared/schemas';
-import type { ApiErrorResponse, ApiSuccessResponse, BookingInput } from '@shared/types';
+import type { BookingInput } from '@shared/types';
 import { trackFormSubmit } from '@/lib/analytics';
+import { sendFormEmail } from '@/lib/email';
 
 export function BookingForm() {
   const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -21,7 +22,7 @@ export function BookingForm() {
       name: '',
       phone: '',
       email: '',
-      division: 'brokerage-financing',
+      division: 'financing',
       preferredDate: '',
       timeWindow: 'morning',
       timeZone: 'Eastern Time (ET)',
@@ -36,18 +37,46 @@ export function BookingForm() {
     setSubmitState('submitting');
     setServerMessage('');
     try {
-      const res = await fetch('/api/booking', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-      });
-      const data = (await res.json()) as ApiSuccessResponse | ApiErrorResponse;
-      if (!res.ok || !data.ok) {
-        throw new Error(!data.ok ? data.error : 'Unable to submit consultation request.');
+      if (values.website && values.website.length > 0) {
+        setSubmitState('success');
+        setServerMessage(
+          'Thank you. Your consultation request has been received and our team will contact you to confirm the final time.'
+        );
+        reset();
+        return;
       }
+
+      const divisionMap: Record<BookingInput['division'], string> = {
+        financing: 'Financing',
+        'payments-auto': 'Payments & Auto',
+        'deal-brokering': 'Deal Brokering',
+      };
+
+      const message = [
+        `Request Type: Consultation Booking`,
+        `Division: ${divisionMap[values.division]}`,
+        `Preferred Date: ${values.preferredDate}`,
+        `Time Window: ${values.timeWindow}`,
+        `Time Zone: ${values.timeZone}`,
+        `Meeting Type: ${values.meetingType}`,
+        '',
+        'Notes:',
+        values.notes && values.notes.trim().length > 0 ? values.notes.trim() : 'None',
+      ].join('\n');
+
+      await sendFormEmail({
+        from_name: values.name,
+        from_email: values.email,
+        phone: values.phone,
+        subject: `Consultation Booking: ${divisionMap[values.division]}`,
+        message,
+      });
+
       trackFormSubmit('booking');
       setSubmitState('success');
-      setServerMessage(data.message);
+      setServerMessage(
+        'Thank you. Your consultation request has been received and our team will contact you to confirm the final time.'
+      );
       reset();
     } catch (err) {
       setSubmitState('error');
@@ -59,7 +88,7 @@ export function BookingForm() {
 
   if (submitState === 'success') {
     return (
-      <div role="status" className="rounded-lg border border-teal-deep/30 bg-blue-mist/50 p-6">
+      <div role="status" className="rounded-2xl border border-teal-deep/30 bg-teal-50/60 p-6">
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-teal-deep" aria-hidden="true" />
           <div>
@@ -68,7 +97,7 @@ export function BookingForm() {
             <button
               type="button"
               onClick={() => setSubmitState('idle')}
-              className="mt-4 min-h-[44px] rounded-md border border-charcoal/25 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-paper"
+              className="mt-4 min-h-[44px] rounded-full border border-charcoal/25 bg-white px-5 py-2 text-sm font-semibold text-ink hover:bg-paper"
             >
               Request Another Time
             </button>
@@ -85,7 +114,7 @@ export function BookingForm() {
         <input id="booking-website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
       </div>
 
-      <div className="rounded-md border border-blue-subtle/20 bg-blue-mist px-4 py-3 text-sm text-ink">
+      <div className="rounded-xl border border-blue-subtle/20 bg-blue-mist px-4 py-3 text-sm text-ink">
         <strong>Please note:</strong> Submitting this form sends a{' '}
         <strong>consultation request</strong>. Our team will contact you to confirm your final
         appointment time.
@@ -101,7 +130,7 @@ export function BookingForm() {
             type="text"
             autoComplete="name"
             {...register('name')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.name && <p className="mt-1 text-xs text-red-soft">{errors.name.message}</p>}
         </div>
@@ -115,7 +144,7 @@ export function BookingForm() {
             type="tel"
             autoComplete="tel"
             {...register('phone')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.phone && <p className="mt-1 text-xs text-red-soft">{errors.phone.message}</p>}
         </div>
@@ -129,7 +158,7 @@ export function BookingForm() {
             type="email"
             autoComplete="email"
             {...register('email')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.email && <p className="mt-1 text-xs text-red-soft">{errors.email.message}</p>}
         </div>
@@ -141,11 +170,11 @@ export function BookingForm() {
           <select
             id="booking-division"
             {...register('division')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           >
-            <option value="brokerage-financing">Brokerage &amp; Financing</option>
-            <option value="biohazard-restoration">Biohazard &amp; Property Restoration</option>
-            <option value="both">Both Divisions</option>
+            <option value="financing">Financing</option>
+            <option value="payments-auto">Payments &amp; Auto</option>
+            <option value="deal-brokering">Deal Brokering</option>
           </select>
         </div>
 
@@ -157,7 +186,7 @@ export function BookingForm() {
             id="booking-date"
             type="date"
             {...register('preferredDate')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.preferredDate && (
             <p className="mt-1 text-xs text-red-soft">{errors.preferredDate.message}</p>
@@ -171,7 +200,7 @@ export function BookingForm() {
           <select
             id="booking-window"
             {...register('timeWindow')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           >
             <option value="morning">Morning (8:00 AM – 12:00 PM)</option>
             <option value="afternoon">Afternoon (12:00 PM – 5:00 PM)</option>
@@ -189,7 +218,7 @@ export function BookingForm() {
             type="text"
             placeholder="e.g., Eastern Time (ET), GMT, etc."
             {...register('timeZone')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.timeZone && (
             <p className="mt-1 text-xs text-red-soft">{errors.timeZone.message}</p>
@@ -203,11 +232,11 @@ export function BookingForm() {
           <select
             id="booking-meeting-type"
             {...register('meetingType')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           >
             <option value="phone">Phone Consultation</option>
             <option value="video">Video Call</option>
-            <option value="on-site">On-Site Assessment</option>
+            <option value="in-person">In-Person Meeting</option>
           </select>
         </div>
       </div>
@@ -219,14 +248,14 @@ export function BookingForm() {
         <textarea
           id="booking-notes"
           rows={3}
-          placeholder="Briefly share your goals, property needs, or deal/financing inquiry."
+          placeholder="Briefly share your financing, payment, auto, or deal brokering goals."
           {...register('notes')}
-          className="mt-1.5 w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-charcoal/25 bg-white px-4 py-3 text-base text-ink focus:border-teal-deep focus:outline-none"
         />
       </div>
 
       <p className="text-xs text-charcoal">
-        Do not include card numbers or sensitive medical details.
+        Do not include payment card numbers, Social Security numbers, or bank account numbers.
       </p>
 
       <div>
@@ -242,7 +271,7 @@ export function BookingForm() {
       </div>
 
       {submitState === 'error' && (
-        <p role="alert" className="rounded-md bg-red-soft/10 px-4 py-3 text-sm font-medium text-red-soft">
+        <p role="alert" className="rounded-xl bg-red-soft/10 px-4 py-3 text-sm font-medium text-red-soft">
           {serverMessage}
         </p>
       )}
@@ -250,7 +279,7 @@ export function BookingForm() {
       <button
         type="submit"
         disabled={submitState === 'submitting'}
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-blue-subtle px-6 py-3 text-base font-semibold text-white transition hover:bg-blue-subtle-hover disabled:opacity-60"
+        className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-blue-subtle px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-blue-subtle-hover disabled:opacity-60"
       >
         {submitState === 'submitting' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
         <span>{submitState === 'submitting' ? 'Submitting Request...' : 'Request Consultation'}</span>

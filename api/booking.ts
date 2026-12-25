@@ -46,7 +46,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ]);
 
     await sendNotificationEmail({
-      subject: `[Consultation Request] ${data.division} — ${data.name}`,
+      subject: `[Consultation Booking] ${data.division} — ${data.name}`,
       html,
       replyTo: data.email,
     });

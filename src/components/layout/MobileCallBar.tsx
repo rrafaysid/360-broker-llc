@@ -1,4 +1,4 @@
-import { FileText, Phone } from 'lucide-react';
+import { CreditCard, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getActivePhones, getPrimaryPhone } from '@/config/site';
@@ -49,27 +49,27 @@ export function MobileCallBar({ onOpenPhoneSheet }: MobileCallBarProps) {
           <button
             type="button"
             onClick={onOpenPhoneSheet}
-            className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-red-soft px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-soft-hover"
+            className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-blue-subtle px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-subtle-hover"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>Call Now</span>
+            <span>Call</span>
           </button>
         ) : (
           <a
             href={`tel:${primary.e164}`}
             onClick={() => trackPhoneClick(primary.label, primary.display)}
-            className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-red-soft px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-soft-hover"
+            className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-blue-subtle px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-subtle-hover"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>Call Now</span>
+            <span>Call</span>
           </a>
         )}
         <Link
-          to="/request-quote"
-          className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-blue-subtle px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-subtle-hover"
+          to="/pay"
+          className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-teal-deep px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-navy"
         >
-          <FileText className="h-4 w-4" aria-hidden="true" />
-          <span>Quote</span>
+          <CreditCard className="h-4 w-4" aria-hidden="true" />
+          <span>Pay</span>
         </Link>
       </div>
     </div>

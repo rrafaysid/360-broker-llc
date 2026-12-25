@@ -4,18 +4,16 @@ import { Route, Routes, StaticRouter } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { AboutPage } from './pages/AboutPage';
 import { BookConsultationPage } from './pages/BookConsultationPage';
-import { BrokeragePage } from './pages/BrokeragePage';
 import { ContactPage } from './pages/ContactPage';
-import { EmergencyPage } from './pages/EmergencyPage';
 import { FAQPage } from './pages/FAQPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PayCancelPage } from './pages/PayCancelPage';
+import { PaymentsInfoPage } from './pages/PaymentsInfoPage';
 import { PayPage } from './pages/PayPage';
 import { PaySuccessPage } from './pages/PaySuccessPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { RequestQuotePage } from './pages/RequestQuotePage';
-import { ReviewsPage } from './pages/ReviewsPage';
 import { ServiceAreasPage } from './pages/ServiceAreasPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -33,10 +31,8 @@ export function render(url: string) {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:slug" element={<ServiceDetailPage />} />
-            <Route path="/brokerage-financing" element={<BrokeragePage />} />
-            <Route path="/emergency" element={<EmergencyPage />} />
+            <Route path="/payments" element={<PaymentsInfoPage />} />
             <Route path="/service-areas" element={<ServiceAreasPage />} />
-            <Route path="/reviews" element={<ReviewsPage />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/request-quote" element={<RequestQuotePage />} />

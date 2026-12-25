@@ -13,7 +13,7 @@ export function TermsPage() {
     <>
       <SEO
         title="Terms of Service | 360 Brokers LLC"
-        description="Terms of Service draft for 360 Brokers LLC."
+        description="Terms of Service draft for 360 Brokers LLC covering financing, brokering, and online payment terms."
         path="/terms"
         jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
       />
@@ -24,7 +24,8 @@ export function TermsPage() {
         title="Terms of"
         italicAccent="Service"
         description="Effective Date: 2026 (Draft for Review)"
-        showEmergencyCta={false}
+        primaryCtaTo=""
+        showPhoneCta={false}
       />
 
       <section className="section-pad bg-paper">
@@ -35,43 +36,34 @@ export function TermsPage() {
               <p className="mt-2">
                 This website is operated by {site.name}. Information on this site is provided for
                 general informational purposes and does not constitute a binding service contract,
-                lending commitment, or legal, tax, or financial advice.
+                offer or commitment to lend, or legal, tax, or financial advice.
               </p>
             </div>
 
             <div>
               <h2 className="font-serif text-xl font-bold text-ink">
-                2. Brokerage &amp; Financing Disclosure
+                2. Financing &amp; Brokering Disclosure
               </h2>
               <p className="mt-2">
-                {site.name} is a brokerage that connects clients with third-party lenders and deal
-                partners and is not a direct lender unless explicitly stated. Financing is subject
-                to lender approval, terms, and eligibility. Nothing on this site is a commitment to
-                lend or a guarantee of approval, funding, or contract award.
+                {site.name} arranges, brokers, and facilitates financing, vehicle transactions,
+                and corporate deals. Financing is subject to approval, eligibility, and the terms
+                of the applicable lender or written agreement. Nothing on this site is a guarantee
+                of approval, funding, terms, or contract awards.
               </p>
             </div>
 
             <div>
               <h2 className="font-serif text-xl font-bold text-ink">
-                3. Restoration &amp; Insurance Disclosure
+                3. Online Payments &amp; Refunds (For Client Review)
               </h2>
               <p className="mt-2">
-                Emergency response times vary by location and conditions. Insurance coverage varies
-                by policy; {site.name} is not an insurance adjuster. Written scope and authorization
-                agreements govern all on-site remediation work.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-serif text-xl font-bold text-ink">
-                4. Online Payments &amp; Refunds (For Client Review)
-              </h2>
-              <p className="mt-2">
-                Online payments submitted through our payment portal apply strictly to approved
-                invoices or deposits. Payments are processed by Stripe. Any refund, dispute, or
-                billing adjustment requests are handled in accordance with the applicable written
-                service or brokerage agreement; please contact {site.email} promptly with your
-                invoice reference number.
+                Online payments submitted through our Payment Center apply strictly to active
+                loans, vehicle purchases or rentals, deposits, or invoices. Card payments are
+                processed securely by Stripe. For ACH bank transfers, payers must include their
+                agreement, loan, or invoice reference number in the transfer memo so funds can be
+                matched accurately. Any refund, credit, or billing dispute requests are governed by
+                the applicable written agreement; please contact {site.email} promptly with your
+                reference number.
               </p>
             </div>
           </div>

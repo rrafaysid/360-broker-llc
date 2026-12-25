@@ -1,42 +1,48 @@
 import { z } from 'zod';
 
-export const BIOHAZARD_SERVICE_OPTIONS = [
-  { value: 'crime-scene-cleanup', label: 'Crime Scene Cleanup' },
-  { value: 'blood-bodily-fluid-cleanup', label: 'Blood & Bodily Fluid Cleanup' },
-  { value: 'unattended-death-cleanup', label: 'Unattended Death Cleanup' },
-  { value: 'hoarding-cleanup', label: 'Hoarding Cleanup' },
-  { value: 'sewage-contamination-cleanup', label: 'Sewage & Contamination Cleanup' },
-  { value: 'infectious-disease-decontamination', label: 'Infectious Disease Decontamination' },
-  { value: 'hazardous-waste-removal', label: 'Hazardous Waste Removal' },
-  { value: 'commercial-biohazard-cleaning', label: 'Commercial Biohazard Cleaning' },
-  { value: 'drywall-cleaning', label: 'Drywall Cleaning' },
-  { value: 'water-damage-restoration', label: 'Water Damage Restoration' },
-  { value: 'fire-smoke-damage-restoration', label: 'Fire & Smoke Damage Restoration' },
-  { value: 'odor-control', label: 'Odor Control' },
-  { value: 'structural-commercial-drying', label: 'Structural & Commercial Drying' },
-  { value: 'carpet-cleaning', label: 'Carpet Cleaning' },
+export const FINANCING_SERVICE_OPTIONS = [
+  { value: 'auto-financing', label: 'Auto Financing' },
+  { value: 'personal-loans', label: 'Personal Loan' },
+  { value: 'business-commercial-financing', label: 'Business & Commercial Financing' },
 ] as const;
 
-export const BROKERAGE_SERVICE_OPTIONS = [
+export const PAYMENTS_AUTO_SERVICE_OPTIONS = [
+  { value: 'payment-services', label: 'Payment Question' },
+  { value: 'auto-sales-rentals', label: 'Auto Sale' },
+  { value: 'auto-rental', label: 'Auto Rental' },
+] as const;
+
+export const BROKERING_SERVICE_OPTIONS = [
   { value: 'government-contract-brokering', label: 'Government Contract Brokering' },
-  { value: 'real-estate-property', label: 'Real Estate & Property Brokering' },
-  { value: 'business-acquisition', label: 'Business Acquisition Brokering' },
+  { value: 'real-estate-property-deals', label: 'Real Estate & Property Deal' },
+  { value: 'business-acquisitions', label: 'Business Acquisition' },
   { value: 'merchandise-brokering', label: 'Merchandise Brokering' },
-  { value: 'auto-financing', label: 'Auto Financing' },
-  { value: 'home-financing', label: 'Home Financing' },
-  { value: 'personal-loan', label: 'Personal Loan' },
-  { value: 'business-commercial-financing', label: 'Business & Commercial Financing' },
-  { value: 'other-brokerage', label: 'Other Deal or Financing Inquiry' },
+  { value: 'other', label: 'Other Corporate / Financial Inquiry' },
 ] as const;
 
 export const ALL_SERVICE_VALUES = [
-  ...BIOHAZARD_SERVICE_OPTIONS.map((o) => o.value),
-  ...BROKERAGE_SERVICE_OPTIONS.map((o) => o.value),
+  ...FINANCING_SERVICE_OPTIONS.map((o) => o.value),
+  ...PAYMENTS_AUTO_SERVICE_OPTIONS.map((o) => o.value),
+  ...BROKERING_SERVICE_OPTIONS.map((o) => o.value),
 ] as const;
 
-export const BIOHAZARD_VALUE_SET = new Set<string>(
-  BIOHAZARD_SERVICE_OPTIONS.map((o) => o.value)
-);
+export const PAYMENT_TYPE_OPTIONS = [
+  { value: 'loan-payment', label: 'Loan Payment' },
+  { value: 'vehicle-purchase', label: 'Vehicle Purchase' },
+  { value: 'vehicle-rental', label: 'Vehicle Rental' },
+  { value: 'deposit', label: 'Deposit' },
+  { value: 'invoice', label: 'Invoice' },
+  { value: 'other', label: 'Other' },
+] as const;
+
+export const PAYMENT_TYPE_VALUES = [
+  'loan-payment',
+  'vehicle-purchase',
+  'vehicle-rental',
+  'deposit',
+  'invoice',
+  'other',
+] as const;
 
 const phoneRegex = /^[+]?[\d\s().-]{7,24}$/;
 
@@ -57,17 +63,16 @@ export const quoteSchema = z.object({
   serviceType: z.enum(ALL_SERVICE_VALUES, {
     message: 'Please select a service or inquiry type',
   }),
-  urgency: z.enum(['emergency', '24h', 'this-week', 'planning']),
+  timeline: z.enum(['asap', 'two-weeks', 'this-month', 'exploring']),
   location: z
     .string()
     .trim()
     .min(2, 'Please enter city, state, or country')
     .max(160),
-  propertyType: z.enum(['residential', 'commercial', 'other']).optional(),
   details: z
     .string()
     .trim()
-    .min(10, 'Please provide a brief description of your situation (at least 10 characters)')
+    .min(10, 'Please provide a brief summary of your request (at least 10 characters)')
     .max(3000),
   consent: consentField,
   website: honeypotField,
@@ -99,28 +104,12 @@ export const bookingSchema = z.object({
     .trim()
     .regex(phoneRegex, 'Please enter a valid phone number'),
   email: z.string().trim().email('Please enter a valid email address').max(160),
-  division: z.enum(['biohazard-restoration', 'brokerage-financing', 'both']),
+  division: z.enum(['financing', 'payments-auto', 'deal-brokering']),
   preferredDate: z.string().trim().min(4, 'Please choose a preferred date').max(40),
   timeWindow: z.enum(['morning', 'afternoon', 'evening', 'flexible']),
   timeZone: z.string().trim().min(2, 'Please specify your time zone').max(60),
-  meetingType: z.enum(['phone', 'video', 'on-site']),
+  meetingType: z.enum(['phone', 'video', 'in-person']),
   notes: z.string().trim().max(2000).optional(),
-  consent: consentField,
-  website: honeypotField,
-});
-
-export const emergencySchema = z.object({
-  name: z.string().trim().min(2, 'Please enter your name').max(120),
-  phone: z
-    .string()
-    .trim()
-    .regex(phoneRegex, 'Please enter a valid callback number'),
-  location: z.string().trim().min(2, 'Please enter the site location').max(200),
-  description: z
-    .string()
-    .trim()
-    .min(5, 'Please briefly describe what happened')
-    .max(2000),
   consent: consentField,
   website: honeypotField,
 });
@@ -135,10 +124,13 @@ export function createPaymentSchema(minUsd = 1, maxUsd = 100000) {
       .regex(phoneRegex, 'Please enter a valid phone number')
       .or(z.literal(''))
       .optional(),
+    paymentType: z.enum(PAYMENT_TYPE_VALUES, {
+      message: 'Please select a payment type',
+    }),
     invoiceReference: z
       .string()
       .trim()
-      .min(2, 'Please enter your invoice or reference number')
+      .min(2, 'Please enter your reference, agreement, or invoice number')
       .max(80),
     amountUsd: z
       .number({ message: 'Please enter a valid dollar amount' })
@@ -150,3 +142,24 @@ export function createPaymentSchema(minUsd = 1, maxUsd = 100000) {
 }
 
 export const paymentSchema = createPaymentSchema(1, 100000);
+
+export const paymentNoticeSchema = z.object({
+  name: z.string().trim().min(2, 'Please enter your full name').max(120),
+  email: z.string().trim().email('Please enter a valid email address').max(160),
+  paymentType: z.enum(PAYMENT_TYPE_VALUES, {
+    message: 'Please select a payment type',
+  }),
+  reference: z
+    .string()
+    .trim()
+    .min(2, 'Please enter your reference, agreement, or invoice number')
+    .max(80),
+  amountUsd: z
+    .number({ message: 'Please enter the dollar amount sent' })
+    .min(1, 'Minimum amount is $1')
+    .max(1000000, 'Please verify the amount entered'),
+  dateSent: z.string().trim().min(4, 'Please enter the date sent').max(40),
+  note: z.string().trim().max(500).optional(),
+  consent: consentField,
+  website: honeypotField,
+});

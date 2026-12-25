@@ -11,10 +11,10 @@ interface PageHeroProps {
   title: string;
   italicAccent?: string;
   description: string;
-  showEmergencyCta?: boolean;
-  secondaryCtaLabel?: string;
-  secondaryCtaTo?: string;
-  tone?: 'navy' | 'urgent';
+  primaryCtaLabel?: string;
+  primaryCtaTo?: string;
+  showPhoneCta?: boolean;
+  backgroundImage?: string;
 }
 
 export function PageHero({
@@ -23,20 +23,30 @@ export function PageHero({
   title,
   italicAccent,
   description,
-  showEmergencyCta = true,
-  secondaryCtaLabel,
-  secondaryCtaTo,
-  tone = 'navy',
+  primaryCtaLabel = 'Request a Consultation',
+  primaryCtaTo = '/request-quote',
+  showPhoneCta = true,
+  backgroundImage,
 }: PageHeroProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  const bgGradient =
-    tone === 'urgent'
-      ? 'bg-gradient-to-br from-[#230E10] via-ink-navy to-[#1A2530]'
-      : 'bg-gradient-to-br from-ink-navy via-[#132938] to-teal-900';
-
   return (
-    <section className={`relative overflow-hidden border-b border-white/10 py-14 text-white sm:py-20 ${bgGradient}`}>
+    <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-ink-navy via-[#132938] to-teal-900 py-14 text-white sm:py-20">
+      {backgroundImage && (
+        <>
+          <img
+            src={backgroundImage}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 contrast-105"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-navy/95 via-ink-navy/85 to-teal-900/75"
+          />
+        </>
+      )}
+
       {/* Subtle grid */}
       <div
         aria-hidden="true"
@@ -54,7 +64,6 @@ export function PageHero({
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumbs styled for dark hero */}
         <div className="[&_a]:text-teal [&_li]:text-white/75 [&_span[aria-current]]:text-white [&_svg]:text-white/50">
           <Breadcrumbs items={breadcrumbs} />
         </div>
@@ -84,24 +93,22 @@ export function PageHero({
             {description}
           </p>
 
-          {(showEmergencyCta || (secondaryCtaLabel && secondaryCtaTo)) && (
+          {(primaryCtaTo || showPhoneCta) && (
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              {showEmergencyCta && (
-                <PhoneLink className="min-h-[48px] rounded-full bg-red-soft px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-red-soft-hover">
-                  Call 24/7 Line
-                </PhoneLink>
-              )}
-              {secondaryCtaLabel && secondaryCtaTo && (
+              {primaryCtaTo && (
                 <Link
-                  to={secondaryCtaTo}
-                  className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white hover:text-ink-navy"
+                  to={primaryCtaTo}
+                  className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-ink-navy shadow-md transition hover:bg-white"
                 >
-                  <span>{secondaryCtaLabel}</span>
+                  <span>{primaryCtaLabel}</span>
                   <ArrowRight
                     className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </Link>
+              )}
+              {showPhoneCta && (
+                <PhoneLink className="min-h-[48px] rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white hover:text-ink-navy" />
               )}
             </div>
           )}

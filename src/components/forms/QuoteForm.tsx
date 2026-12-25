@@ -5,13 +5,14 @@ import { useForm } from 'react-hook-form';
 import { useSearchParams } from 'react-router-dom';
 import {
   ALL_SERVICE_VALUES,
-  BIOHAZARD_SERVICE_OPTIONS,
-  BIOHAZARD_VALUE_SET,
-  BROKERAGE_SERVICE_OPTIONS,
+  BROKERING_SERVICE_OPTIONS,
+  FINANCING_SERVICE_OPTIONS,
+  PAYMENTS_AUTO_SERVICE_OPTIONS,
   quoteSchema,
 } from '@shared/schemas';
-import type { ApiErrorResponse, ApiSuccessResponse, QuoteInput } from '@shared/types';
+import type { QuoteInput } from '@shared/types';
 import { trackFormSubmit } from '@/lib/analytics';
+import { sendFormEmail } from '@/lib/email';
 
 interface QuoteFormProps {
   defaultService?: string;
@@ -30,7 +31,7 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
     ? urlService
     : isValidServiceValue(defaultService)
       ? defaultService
-      : 'crime-scene-cleanup';
+      : 'business-commercial-financing';
 
   const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [serverMessage, setServerMessage] = useState('');
@@ -38,7 +39,6 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
   const {
     register,
     handleSubmit,
-    watch,
     setValue,
     reset,
     formState: { errors },
@@ -50,9 +50,8 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
       email: '',
       preferredContact: 'phone',
       serviceType: initialService,
-      urgency: '24h',
+      timeline: 'asap',
       location: '',
-      propertyType: 'residential',
       details: '',
       consent: false,
       website: '',
@@ -67,29 +66,54 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
     }
   }, [urlService, defaultService, setValue]);
 
-  const selectedService = watch('serviceType');
-  const isRestoration = BIOHAZARD_VALUE_SET.has(selectedService);
-
   async function onSubmit(values: QuoteInput) {
     setSubmitState('submitting');
     setServerMessage('');
     try {
-      const payload: QuoteInput = {
-        ...values,
-        propertyType: isRestoration ? values.propertyType : undefined,
-      };
-      const res = await fetch('/api/quote', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = (await res.json()) as ApiSuccessResponse | ApiErrorResponse;
-      if (!res.ok || !data.ok) {
-        throw new Error(!data.ok ? data.error : 'Unable to submit quote request.');
+      if (values.website && values.website.length > 0) {
+        setSubmitState('success');
+        setServerMessage('Thank you. Your financing or consultation request has been sent to our team.');
+        reset();
+        return;
       }
+
+      const allServiceOptions = [
+        ...FINANCING_SERVICE_OPTIONS,
+        ...PAYMENTS_AUTO_SERVICE_OPTIONS,
+        ...BROKERING_SERVICE_OPTIONS,
+      ];
+      const serviceLabel =
+        allServiceOptions.find((o) => o.value === values.serviceType)?.label || values.serviceType;
+
+      const timelineMap: Record<QuoteInput['timeline'], string> = {
+        asap: 'ASAP',
+        'two-weeks': 'Within 2 weeks',
+        'this-month': 'This month',
+        exploring: 'Exploring options',
+      };
+
+      const message = [
+        `Request Type: Financing / Consultation`,
+        `Service: ${serviceLabel}`,
+        `Timeline: ${timelineMap[values.timeline]}`,
+        `Preferred Contact: ${values.preferredContact}`,
+        `Location: ${values.location}`,
+        '',
+        'Details:',
+        values.details,
+      ].join('\n');
+
+      await sendFormEmail({
+        from_name: values.name,
+        from_email: values.email,
+        phone: values.phone,
+        subject: `Consultation Request: ${serviceLabel}`,
+        message,
+      });
+
       trackFormSubmit('quote');
       setSubmitState('success');
-      setServerMessage(data.message);
+      setServerMessage('Thank you. Your financing or consultation request has been sent to our team.');
       reset();
     } catch (err) {
       setSubmitState('error');
@@ -103,20 +127,20 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
     return (
       <div
         role="status"
-        className="rounded-lg border border-teal-deep/30 bg-blue-mist/50 p-6 sm:p-8"
+        className="rounded-2xl border border-teal-deep/30 bg-teal-50/60 p-6 sm:p-8"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-teal-deep" aria-hidden="true" />
           <div>
-            <h3 className="font-serif text-xl font-bold text-ink">Quote Request Received</h3>
+            <h3 className="font-serif text-xl font-bold text-ink">Request Received</h3>
             <p className="mt-2 text-base text-charcoal">
               {serverMessage ||
-                'Thank you. Our team has received your request and will follow up promptly.'}
+                'Thank you. Our team has received your inquiry and will follow up promptly.'}
             </p>
             <button
               type="button"
               onClick={() => setSubmitState('idle')}
-              className="mt-4 min-h-[44px] rounded-md border border-charcoal/25 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-paper"
+              className="mt-4 min-h-[44px] rounded-full border border-charcoal/25 bg-white px-5 py-2 text-sm font-semibold text-ink hover:bg-paper"
             >
               Submit Another Request
             </button>
@@ -128,7 +152,6 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-      {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="quote-website">Website</label>
         <input id="quote-website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
@@ -144,7 +167,7 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
             type="text"
             autoComplete="name"
             {...register('name')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.name && <p className="mt-1 text-xs text-red-soft">{errors.name.message}</p>}
         </div>
@@ -158,7 +181,7 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
             type="tel"
             autoComplete="tel"
             {...register('phone')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.phone && <p className="mt-1 text-xs text-red-soft">{errors.phone.message}</p>}
         </div>
@@ -172,7 +195,7 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
             type="email"
             autoComplete="email"
             {...register('email')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.email && <p className="mt-1 text-xs text-red-soft">{errors.email.message}</p>}
         </div>
@@ -184,7 +207,7 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
           <select
             id="quote-preferred-contact"
             {...register('preferredContact')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           >
             <option value="phone">Phone Call</option>
             <option value="email">Email</option>
@@ -199,17 +222,24 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
           <select
             id="quote-service"
             {...register('serviceType')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           >
-            <optgroup label="Biohazard & Property Restoration">
-              {BIOHAZARD_SERVICE_OPTIONS.map((opt) => (
+            <optgroup label="Financing">
+              {FINANCING_SERVICE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Brokerage & Financing">
-              {BROKERAGE_SERVICE_OPTIONS.map((opt) => (
+            <optgroup label="Payments & Auto">
+              {PAYMENTS_AUTO_SERVICE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Brokering">
+              {BROKERING_SERVICE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
                 </option>
@@ -222,22 +252,22 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
         </div>
 
         <div>
-          <label htmlFor="quote-urgency" className="block text-sm font-semibold text-ink">
-            Urgency <span className="text-red-soft">*</span>
+          <label htmlFor="quote-timeline" className="block text-sm font-semibold text-ink">
+            Timeline <span className="text-red-soft">*</span>
           </label>
           <select
-            id="quote-urgency"
-            {...register('urgency')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            id="quote-timeline"
+            {...register('timeline')}
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           >
-            <option value="emergency">Emergency (Immediate Dispatch)</option>
-            <option value="24h">Within 24 Hours</option>
-            <option value="this-week">This Week</option>
-            <option value="planning">Planning Ahead</option>
+            <option value="asap">ASAP</option>
+            <option value="two-weeks">Within 2 weeks</option>
+            <option value="this-month">This month</option>
+            <option value="exploring">Exploring options</option>
           </select>
         </div>
 
-        <div className={isRestoration ? '' : 'sm:col-span-2'}>
+        <div className="sm:col-span-2">
           <label htmlFor="quote-location" className="block text-sm font-semibold text-ink">
             Location (City, State / Country) <span className="text-red-soft">*</span>
           </label>
@@ -246,48 +276,31 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
             type="text"
             placeholder="e.g., Miami, FL or International"
             {...register('location')}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
+            className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
           />
           {errors.location && (
             <p className="mt-1 text-xs text-red-soft">{errors.location.message}</p>
           )}
         </div>
-
-        {isRestoration && (
-          <div>
-            <label htmlFor="quote-property-type" className="block text-sm font-semibold text-ink">
-              Property Type
-            </label>
-            <select
-              id="quote-property-type"
-              {...register('propertyType')}
-              className="mt-1.5 min-h-[44px] w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2 text-base text-ink focus:border-teal-deep focus:outline-none"
-            >
-              <option value="residential">Residential</option>
-              <option value="commercial">Commercial / Industrial</option>
-              <option value="other">Vehicle / Other</option>
-            </select>
-          </div>
-        )}
       </div>
 
       <div>
         <label htmlFor="quote-details" className="block text-sm font-semibold text-ink">
-          Project or Situation Details <span className="text-red-soft">*</span>
+          Transaction or Financing Details <span className="text-red-soft">*</span>
         </label>
         <textarea
           id="quote-details"
           rows={compact ? 3 : 4}
-          placeholder="Please share a brief summary so we can prepare an accurate assessment."
+          placeholder="Please share a brief summary of your financing, vehicle, payment, or deal objective."
           {...register('details')}
-          className="mt-1.5 w-full rounded-md border border-charcoal/25 bg-white px-3.5 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-charcoal/25 bg-white px-4 py-3 text-base text-ink focus:border-teal-deep focus:outline-none"
         />
         {errors.details && <p className="mt-1 text-xs text-red-soft">{errors.details.message}</p>}
       </div>
 
       <p className="text-xs text-charcoal">
-        Privacy note: Do not include payment card numbers or sensitive medical details. Every
-        situation is different—call us or submit this form for a custom quote.
+        Privacy note: Do not include payment card numbers, Social Security numbers, or bank account
+        numbers. Every request is reviewed confidentially.
       </p>
 
       <div>
@@ -303,7 +316,7 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
       </div>
 
       {submitState === 'error' && (
-        <p role="alert" className="rounded-md bg-red-soft/10 px-4 py-3 text-sm font-medium text-red-soft">
+        <p role="alert" className="rounded-xl bg-red-soft/10 px-4 py-3 text-sm font-medium text-red-soft">
           {serverMessage}
         </p>
       )}
@@ -311,10 +324,12 @@ export function QuoteForm({ defaultService, compact = false }: QuoteFormProps) {
       <button
         type="submit"
         disabled={submitState === 'submitting'}
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-blue-subtle px-6 py-3 text-base font-semibold text-white transition hover:bg-blue-subtle-hover disabled:opacity-60 sm:w-auto"
+        className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-teal-deep px-7 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-ink-navy disabled:opacity-60 sm:w-auto"
       >
         {submitState === 'submitting' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        <span>{submitState === 'submitting' ? 'Sending Request...' : 'Request a Custom Quote'}</span>
+        <span>
+          {submitState === 'submitting' ? 'Sending Request...' : 'Request Financing / Consultation'}
+        </span>
       </button>
     </form>
   );

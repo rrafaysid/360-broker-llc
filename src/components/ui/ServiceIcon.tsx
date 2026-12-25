@@ -1,19 +1,12 @@
 import {
-  AlertTriangle,
-  Biohazard,
   Briefcase,
   Building2,
   Car,
-  Droplets,
+  CreditCard,
   FileCheck,
-  Flame,
-  Home,
+  KeyRound,
   Landmark,
-  Layers,
   Package,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
   Wallet,
 } from 'lucide-react';
 
@@ -26,45 +19,25 @@ export function ServiceIcon({ slug, className = 'h-5 w-5' }: ServiceIconProps) {
   const props = { className, strokeWidth: 1.5, 'aria-hidden': true as const };
 
   switch (slug) {
-    case 'crime-scene-cleanup':
-      return <ShieldAlert {...props} />;
-    case 'blood-bodily-fluid-cleanup':
-      return <Biohazard {...props} />;
-    case 'unattended-death-cleanup':
-      return <ShieldCheck {...props} />;
-    case 'hoarding-cleanup':
-      return <Home {...props} />;
-    case 'sewage-contamination-cleanup':
-      return <Droplets {...props} />;
-    case 'infectious-disease-decontamination':
-      return <Sparkles {...props} />;
-    case 'hazardous-waste-removal':
-      return <AlertTriangle {...props} />;
-    case 'commercial-biohazard-cleaning':
-      return <Building2 {...props} />;
-    case 'drywall-cleaning':
-      return <Layers {...props} />;
-    case 'water-damage-restoration':
-      return <Droplets {...props} />;
-    case 'fire-smoke-damage-restoration':
-      return <Flame {...props} />;
-    case 'government-contracts':
+    case 'auto-financing':
+      return <Car {...props} />;
+    case 'personal-loans':
+      return <Wallet {...props} />;
+    case 'business-commercial-financing':
+      return <Landmark {...props} />;
+    case 'payment-services':
+      return <CreditCard {...props} />;
+    case 'auto-sales-rentals':
+      return <KeyRound {...props} />;
+    case 'government-contract-brokering':
       return <FileCheck {...props} />;
-    case 'real-estate':
+    case 'real-estate-property-deals':
       return <Building2 {...props} />;
     case 'business-acquisitions':
       return <Briefcase {...props} />;
-    case 'merchandise':
+    case 'merchandise-brokering':
       return <Package {...props} />;
-    case 'auto-financing':
-      return <Car {...props} />;
-    case 'home-financing':
-      return <Home {...props} />;
-    case 'personal-loans':
-      return <Wallet {...props} />;
-    case 'business-financing':
-      return <Landmark {...props} />;
     default:
-      return <ShieldCheck {...props} />;
+      return <Landmark {...props} />;
   }
 }

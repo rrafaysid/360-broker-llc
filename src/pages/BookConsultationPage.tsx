@@ -12,8 +12,8 @@ export function BookConsultationPage() {
   return (
     <>
       <SEO
-        title="Book a Consultation | Brokerage & Restoration | 360 Brokers LLC"
-        description="Request a phone, video, or on-site consultation with 360 Brokers LLC for deal brokering, financing connections, or property restoration."
+        title="Book a Consultation | 360 Brokers LLC"
+        description="Request a phone, video, or in-person consultation with 360 Brokers LLC for financing, payments & auto, or corporate deal brokering."
         path="/book-consultation"
         jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
       />
@@ -24,6 +24,7 @@ export function BookConsultationPage() {
         title="Book a"
         italicAccent="Consultation"
         description="Choose your preferred date, time window, and meeting format below. All consultation submissions are requests and will be confirmed by our team."
+        backgroundImage="/images/business-acquisitions.jpg"
       />
 
       <section className="section-pad bg-paper">

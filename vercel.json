@@ -1,11 +1,24 @@
 {
+  "redirects": [
+    { "source": "/services/home-financing", "destination": "/services", "permanent": true },
+    { "source": "/services/crime-scene-cleanup", "destination": "/services", "permanent": true },
+    { "source": "/services/blood-bodily-fluid-cleanup", "destination": "/services", "permanent": true },
+    { "source": "/services/unattended-death-cleanup", "destination": "/services", "permanent": true },
+    { "source": "/services/hoarding-cleanup", "destination": "/services", "permanent": true },
+    { "source": "/services/sewage-contamination-cleanup", "destination": "/services", "permanent": true },
+    { "source": "/services/infectious-disease-decontamination", "destination": "/services", "permanent": true },
+    { "source": "/services/hazardous-waste-removal", "destination": "/services", "permanent": true },
+    { "source": "/services/commercial-biohazard-cleaning", "destination": "/services", "permanent": true },
+    { "source": "/services/drywall-cleaning", "destination": "/services", "permanent": true },
+    { "source": "/emergency", "destination": "/contact", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!api/|@|node_modules/|.*\\..*).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ],

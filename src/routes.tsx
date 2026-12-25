@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { ScrollToTop } from '@/components/ui/ScrollToTop';
@@ -12,17 +12,11 @@ const ServicesPage = lazy(() =>
 const ServiceDetailPage = lazy(() =>
   import('@/pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
 );
-const BrokeragePage = lazy(() =>
-  import('@/pages/BrokeragePage').then((m) => ({ default: m.BrokeragePage }))
-);
-const EmergencyPage = lazy(() =>
-  import('@/pages/EmergencyPage').then((m) => ({ default: m.EmergencyPage }))
+const PaymentsInfoPage = lazy(() =>
+  import('@/pages/PaymentsInfoPage').then((m) => ({ default: m.PaymentsInfoPage }))
 );
 const ServiceAreasPage = lazy(() =>
   import('@/pages/ServiceAreasPage').then((m) => ({ default: m.ServiceAreasPage }))
-);
-const ReviewsPage = lazy(() =>
-  import('@/pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage }))
 );
 const FAQPage = lazy(() => import('@/pages/FAQPage').then((m) => ({ default: m.FAQPage })));
 const ContactPage = lazy(() =>
@@ -78,11 +72,10 @@ export const routes = [
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'services', element: <ServicesPage /> },
+      { path: 'services/home-financing', element: <Navigate to="/services" replace /> },
       { path: 'services/:slug', element: <ServiceDetailPage /> },
-      { path: 'brokerage-financing', element: <BrokeragePage /> },
-      { path: 'emergency', element: <EmergencyPage /> },
+      { path: 'payments', element: <PaymentsInfoPage /> },
       { path: 'service-areas', element: <ServiceAreasPage /> },
-      { path: 'reviews', element: <ReviewsPage /> },
       { path: 'faq', element: <FAQPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'request-quote', element: <RequestQuotePage /> },
@@ -92,6 +85,7 @@ export const routes = [
       { path: 'pay/cancel', element: <PayCancelPage /> },
       { path: 'privacy', element: <PrivacyPage /> },
       { path: 'terms', element: <TermsPage /> },
+      { path: 'brokerage-financing', element: <Navigate to="/services" replace /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

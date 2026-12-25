@@ -4,8 +4,8 @@ import { getActivePhones, getActiveSocials, getPrimaryPhone, site } from '../src
 describe('Site Config & Phone Handling', () => {
   it('returns the configured primary phone', () => {
     const primary = getPrimaryPhone();
-    expect(primary.display).toBe('754-224-0742');
-    expect(primary.e164).toBe('+17542240742');
+    expect(primary.display).toBe('(888) 304-8808');
+    expect(primary.e164).toBe('+18883048808');
     expect(primary.primary).toBe(true);
   });
 
@@ -23,7 +23,11 @@ describe('Site Config & Phone Handling', () => {
     }
   });
 
-  it('keeps company email configured to 360brokerllc@gmail.com', () => {
+  it('keeps company email, holding-company structure, and bank config configured', () => {
     expect(site.email).toBe('360brokerllc@gmail.com');
+    expect(Array.isArray(site.licenses)).toBe(true);
+    expect(site.bank.name).toBe('PNC Bank');
+    expect(site.bank.accountName).toBe('360 BROKER LLC');
+    expect(site.bank.method).toBe('ACH');
   });
 });

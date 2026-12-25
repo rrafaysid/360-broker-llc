@@ -4,109 +4,88 @@ import {
   Briefcase,
   Building2,
   CheckCircle2,
+  CreditCard,
   Globe,
+  Landmark,
   Mail,
   MapPin,
-  MessageSquareQuote,
   Phone,
-  ShieldCheck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { QuoteForm } from '@/components/forms/QuoteForm';
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
-import { CredentialsGrid } from '@/components/ui/CredentialsGrid';
 import { CTABand } from '@/components/ui/CTABand';
 import { FAQAccordion } from '@/components/ui/FAQAccordion';
 import { MapEmbed } from '@/components/ui/MapEmbed';
 import { PhoneLink } from '@/components/ui/PhoneLink';
 import { ProcessSteps } from '@/components/ui/ProcessSteps';
-import { ReviewCard } from '@/components/ui/ReviewCard';
 import { RingMotif } from '@/components/ui/RingMotif';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SEO } from '@/components/ui/SEO';
 import { ServiceCard } from '@/components/ui/ServiceCard';
-import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import { SiteImage } from '@/components/ui/SiteImage';
 import { TrustStrip } from '@/components/ui/TrustStrip';
 import { getPrimaryPhone, site } from '@/config/site';
 import { ALL_FAQS } from '@/content/faqs';
-import { getDisplayReviews } from '@/content/reviews';
-import { BIOHAZARD_SERVICES } from '@/content/services';
-import {
-  fadeUpVariants,
-  staggerContainerVariants,
-  staggerItemVariants,
-  viewportOnce,
-} from '@/lib/motion';
+import { SERVICES } from '@/content/services';
+import { fadeUpVariants, staggerContainerVariants } from '@/lib/motion';
 import { buildOrganizationJsonLd } from '@/lib/seo';
-
-const BROKERAGE_TILES = [
-  { slug: 'government-contracts', title: 'Government Contracts', subtitle: 'Public-sector procurement' },
-  { slug: 'real-estate', title: 'Real Estate & Property', subtitle: 'Commercial & residential' },
-  { slug: 'business-acquisitions', title: 'Business Acquisitions', subtitle: 'Confidential transfers' },
-  { slug: 'merchandise', title: 'Merchandise', subtitle: 'Wholesale & bulk goods' },
-  { slug: 'auto-financing', title: 'Auto Financing', subtitle: 'Vehicle lending partners' },
-  { slug: 'home-financing', title: 'Home Financing', subtitle: 'Residential mortgage links' },
-  { slug: 'personal-loans', title: 'Personal Loans', subtitle: 'Individual credit options' },
-  { slug: 'business-financing', title: 'Business Financing', subtitle: 'Commercial capital access' },
-];
 
 const HOW_IT_WORKS_4 = [
   {
-    title: 'Call 24/7 or Request Online',
+    title: 'Consult',
     description:
-      'Reach our live dispatch line any hour or submit a confidential quote request in under a minute.',
+      'Share your financing, vehicle, payment, or corporate deal objective in a confidential intake.',
   },
   {
-    title: 'Assess & Contain',
+    title: 'Match',
     description:
-      'For restoration, technicians arrive discreetly to isolate hazards. For brokerage, we evaluate your deal scope.',
+      'We align your request with appropriate banking, lending, or commercial deal counterparts.',
   },
   {
-    title: 'Remediate or Match',
+    title: 'Structure',
     description:
-      'Biohazards are remediated to IICRC standards; brokerage and financing requests are matched with vetted partners.',
+      'Terms, documentation, and payment schedules are organized with institutional clarity.',
   },
   {
-    title: 'Document & Resolve',
+    title: 'Close',
     description:
-      'We deliver insurance-ready restoration records or guide your transaction steadily toward closing.',
+      'We stay engaged through funding, vehicle delivery, or settlement—with ongoing online payment access.',
   },
 ];
 
 const WHY_360_POINTS = [
-  'Closes transactions both nationwide across the U.S. and internationally overseas.',
-  'Active IICRC certification in good standing across eight specialized restoration areas.',
-  'Calm, non-judgmental, discreet service for sensitive residential and commercial scenes.',
-  'Broad brokerage mandate—built to evaluate serious deals and lending needs.',
+  'Diversified holding-company structure uniting corporate finance, brokering, and payments.',
+  'Closes transactions both nationwide across the United States and internationally overseas.',
+  'Established relationships with banks and lending partners for personal and commercial needs.',
+  'Absolute discretion, clear documentation, and an installable online Payment Center.',
 ];
 
 export function HomePage() {
   const prefersReducedMotion = useReducedMotion();
   const primaryPhone = getPrimaryPhone();
-  const { reviews, showingSamples } = getDisplayReviews();
   const homeFaqs = ALL_FAQS.slice(0, 6);
 
   return (
     <>
       <SEO
-        title="360 Brokers LLC | Biohazard Remediation & Deal Brokerage"
-        description="IICRC-certified 24/7 biohazard cleanup and property restoration, plus national and international deal brokering and financing connections."
+        title="360 Brokers LLC | Corporate Finance, Brokerage & Payments"
+        description="360 Brokers LLC is a holding company providing corporate finance, deal brokering, lending connections, auto sales/rentals, and online payment services."
         path="/"
         jsonLd={buildOrganizationJsonLd()}
       />
 
-      {/* 4.1 Full-Bleed Presidential Hero (~90vh desktop, call CTA above fold at 360x640) */}
+      {/* 6.1 Image-Backed Presidential Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-ink-navy via-[#122836] to-teal-900 pt-10 pb-20 text-white sm:pt-16 sm:pb-28 lg:min-h-[82vh] lg:pt-20 lg:pb-36">
-        {/* Subtle architectural grid */}
+        <img
+          src="/images/home-hero.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 contrast-105"
+        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-navy/95 via-ink-navy/80 to-teal-900/70"
         />
 
         {/* Ambient rotating 360° arc rings */}
@@ -116,12 +95,6 @@ export function HomePage() {
         <div className="pointer-events-none absolute -left-32 bottom-0 opacity-15">
           <RingMotif variant="light" size={340} />
         </div>
-
-        {/* Dark gradient scrim for crisp contrast */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-navy/90 via-ink-navy/35 to-transparent"
-        />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -134,17 +107,17 @@ export function HomePage() {
               variants={prefersReducedMotion ? undefined : fadeUpVariants}
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-teal backdrop-blur-xs"
             >
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>IICRC Certified · 24/7/365 · U.S. &amp; International</span>
+              <Landmark className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Holding Company · Corporate Finance · Brokerage</span>
             </motion.div>
 
             <motion.h1
               variants={prefersReducedMotion ? undefined : fadeUpVariants}
               className="hero-title-fluid mt-5 font-serif font-bold text-white"
             >
-              Certified Restoration.
+              Financial Solutions, Structured for Results.
               <span className="mt-1 block font-serif italic text-teal">
-                Trusted Brokerage. 360° of Service.
+                Brokered with Precision.
               </span>
             </motion.h1>
 
@@ -152,70 +125,64 @@ export function HomePage() {
               variants={prefersReducedMotion ? undefined : fadeUpVariants}
               className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg"
             >
-              Discreet, IICRC-certified biohazard remediation paired with results-driven deal
-              brokering and lending partner connections—built to restore properties and close deals.
+              360 Brokers LLC provides corporate finance, lending connections, auto sales and
+              rentals, deal brokering, and streamlined online payment services across the U.S. and
+              internationally.
             </motion.p>
 
-            {/* Primary CTAs — visible above fold on 360x640 */}
+            {/* Primary CTAs */}
             <motion.div
               variants={prefersReducedMotion ? undefined : fadeUpVariants}
               className="mt-7 flex flex-wrap items-center gap-3.5"
             >
-              <div className="relative">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-full bg-red-soft animate-pulse-ring"
-                />
-                <PhoneLink className="relative min-h-[50px] rounded-full bg-red-soft px-6 py-3 text-base font-semibold text-white shadow-lg transition hover:bg-red-soft-hover">
-                  Call {primaryPhone.display}
-                </PhoneLink>
-              </div>
               <Link
                 to="/request-quote"
-                className="group inline-flex min-h-[50px] items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-xs transition hover:bg-white hover:text-ink-navy"
+                className="group inline-flex min-h-[50px] items-center gap-2 rounded-full bg-teal px-7 py-3 text-base font-semibold text-ink-navy shadow-lg transition hover:bg-white"
               >
-                <span>Request a Callback</span>
+                <span>Request a Consultation</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
+              </Link>
+              <Link
+                to="/pay"
+                className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-xs transition hover:bg-white hover:text-ink-navy"
+              >
+                <CreditCard className="h-4 w-4" aria-hidden="true" />
+                <span>Make a Payment</span>
               </Link>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Overlapping Floating Glass Dispatch Panel */}
-      <section aria-label="24/7 Dispatch Status" className="relative z-20 -mt-12 px-4 sm:px-6 lg:-mt-20 lg:px-8">
+      {/* Overlapping Floating Glass Advisor Panel */}
+      <section aria-label="Advisor Contact Panel" className="relative z-20 -mt-12 px-4 sm:px-6 lg:-mt-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="rounded-2xl border border-charcoal/15 bg-white/95 p-6 shadow-[var(--shadow-glass)] backdrop-blur-md sm:p-8">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5 lg:border-r lg:border-charcoal/10 lg:pr-6">
-                <div className="inline-flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal" />
-                  </span>
-                  <span className="text-xs font-semibold tracking-[0.16em] uppercase text-teal-deep">
-                    Dispatch Open · 24/7/365
-                  </span>
-                </div>
+                <p className="text-xs font-semibold tracking-[0.16em] uppercase text-teal-deep">
+                  Speak With a Specialist
+                </p>
                 <div className="mt-2">
-                  <PhoneLink className="font-serif text-2xl font-bold text-ink transition hover:text-red-soft sm:text-3xl">
+                  <PhoneLink className="font-serif text-2xl font-bold text-ink transition hover:text-teal-deep sm:text-3xl">
                     {primaryPhone.display}
                   </PhoneLink>
                 </div>
                 <p className="mt-1 text-xs text-charcoal">
-                  Direct line for emergency biohazard dispatch &amp; confidential brokerage intake.
+                  Direct advisory line for financing, corporate deals, vehicle inquiries, and
+                  payment support.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
                 {[
-                  'Discreet, respectful arrival',
-                  'IICRC-certified technicians',
-                  'Documentation for insurance',
-                  'U.S. and overseas reach',
+                  'Confidential consultations',
+                  'Nationwide & international',
+                  'Lender relationships',
+                  'Secure online payments',
                 ].map((point) => (
                   <div
                     key={point}
@@ -231,129 +198,119 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.2 Trust Strip */}
+      {/* Trust Strip */}
       <div className="mt-8">
         <TrustStrip />
       </div>
 
-      {/* 4.3 Two-Division 50/50 Split */}
+      {/* Three-Pillar Split: Financing · Payments & Auto · Deal Brokering */}
       <section className="section-pad bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="Two Divisions, One Standard"
-            heading="Built to Restore Properties and Close Deals"
-            lead="One accountable firm uniting certified emergency remediation with domestic and international commercial brokering."
+            eyebrow="Core Capabilities"
+            heading="One Holding Company. Integrated Financial Services."
+            lead="Structured capital access, vehicle sales and rentals, digital payment convenience, and domestic or international deal brokering."
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Left Card: Biohazard & Restoration */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-charcoal/15 bg-paper p-8 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] sm:p-10">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal to-teal-deep"
-              />
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {/* Pillar 1: Financing */}
+            <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-charcoal/15 bg-paper p-7 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-deep ring-1 ring-teal/25">
-                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 font-serif text-2xl font-bold text-ink sm:text-3xl">
-                  Biohazard Remediation &amp; Property Restoration
+                <SiteImage
+                  slot="home-pillar-financing"
+                  src="/images/payment-services.jpg"
+                  alt="Financial advisor desk with structured financing documents"
+                  aspectClass="aspect-[16/10]"
+                  zoomOnGroupHover
+                />
+                <h3 className="mt-6 font-serif text-2xl font-bold text-ink">
+                  Financing Solutions
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-charcoal">
-                  Discreet, compassionate, IICRC-certified cleanup for crime scenes, unattended
-                  deaths, blood and bodily fluids, hoarding, sewage backups, and infectious disease
-                  decontamination.
+                <p className="mt-2.5 text-sm leading-relaxed text-charcoal">
+                  Auto financing, personal loans, and business or commercial capital
+                  coordinated through our banking and lending network.
                 </p>
-                <ul className="mt-6 space-y-2.5 text-sm font-medium text-ink">
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-teal-deep" aria-hidden="true" />
-                    <span>24/7 emergency dispatch for residential &amp; commercial sites</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-teal-deep" aria-hidden="true" />
-                    <span>Compliant containment, sanitization, and waste disposal</span>
-                  </li>
-                </ul>
               </div>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 border-t border-charcoal/10 pt-4">
                 <Link
-                  to="/services"
-                  className="group/btn inline-flex min-h-[46px] items-center gap-2 rounded-full bg-teal-deep px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-navy"
+                  to="/services/business-commercial-financing"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:underline"
                 >
-                  <span>Explore Restoration</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover/btn:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-                <Link
-                  to="/emergency"
-                  className="inline-flex min-h-[46px] items-center rounded-full border border-red-soft/40 bg-white px-5 py-2.5 text-sm font-semibold text-red-soft transition hover:bg-red-soft hover:text-white"
-                >
-                  Emergency Guide
+                  <span>Explore financing</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </article>
 
-            {/* Right Card: Brokerage & Financing (Ink-Navy) */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-ink-navy p-8 text-white shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] sm:p-10">
-              <div className="pointer-events-none absolute -right-12 -top-12 opacity-20">
-                <RingMotif variant="light" size={240} />
-              </div>
-              <div className="relative z-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-teal ring-1 ring-white/15">
-                  <Briefcase className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 font-serif text-2xl font-bold text-white sm:text-3xl">
-                  Brokerage &amp; Financing
+            {/* Pillar 2: Payments & Auto */}
+            <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-charcoal/15 bg-paper p-7 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+              <div>
+                <SiteImage
+                  slot="home-pillar-payments"
+                  src="/images/payment-services.jpg"
+                  alt="Secure mobile and card payment checkout"
+                  aspectClass="aspect-[16/10]"
+                  zoomOnGroupHover
+                />
+                <h3 className="mt-6 font-serif text-2xl font-bold text-ink">
+                  Payments &amp; Auto
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-white/80">
-                  Results-driven deal brokering across government contracts, real estate, business
-                  acquisitions, and merchandise—plus introductions to banks and lending partners for
-                  auto, home, personal, and commercial financing.
+                <p className="mt-2.5 text-sm leading-relaxed text-charcoal">
+                  Vehicle sales and rentals paired with our online Payment Center—pay loan
+                  installments, auto purchases, rentals, deposits, and invoices anytime.
                 </p>
-                <ul className="mt-6 space-y-2.5 text-sm font-medium text-white/90">
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-teal" aria-hidden="true" />
-                    <span>Closes deals nationwide in the U.S. and internationally</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-teal" aria-hidden="true" />
-                    <span>Broad mandate—built to evaluate serious opportunities</span>
-                  </li>
-                </ul>
               </div>
-              <div className="relative z-10 mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex items-center justify-between border-t border-charcoal/10 pt-4">
                 <Link
-                  to="/brokerage-financing"
-                  className="group/btn inline-flex min-h-[46px] items-center gap-2 rounded-full bg-teal px-6 py-2.5 text-sm font-semibold text-ink-navy transition hover:bg-white"
+                  to="/pay"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:underline"
                 >
-                  <span>Explore Brokerage</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover/btn:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-                <Link
-                  to="/book-consultation"
-                  className="inline-flex min-h-[46px] items-center rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
-                >
-                  Book Consultation
+                  <span>Open Payment Center</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </article>
+
+            {/* Pillar 3: Deal Brokering */}
+            <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-ink-navy p-7 text-white shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+              <div>
+                <SiteImage
+                  slot="home-pillar-brokering"
+                  src="/images/business-acquisitions.jpg"
+                  alt="Executive handshake over corporate transaction agreements"
+                  aspectClass="aspect-[16/10]"
+                  zoomOnGroupHover
+                />
+                <h3 className="mt-6 font-serif text-2xl font-bold text-white">
+                  Corporate Deal Brokering
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-white/80">
+                  Government contracts, real estate and property transactions, business
+                  acquisitions, and commercial merchandise brokered in the U.S. and overseas.
+                </p>
+              </div>
+              <div className="mt-6 border-t border-white/10 pt-4">
+                <Link
+                  to="/services/business-acquisitions"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline"
+                >
+                  <span>Explore deal brokering</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* 4.4 Services Grid (9 Numbered Cards + Mobile Scroll-Snap Carousel) */}
+      {/* Services Grid (10 Numbered Cards + Mobile Scroll-Snap Carousel) */}
       <section className="section-pad border-y border-charcoal/10 bg-paper">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeader
-              eyebrow="Specialized Remediation"
-              heading="Biohazard & Restoration Services"
-              lead="Nine dedicated, IICRC-compliant remediation services for homes, multi-family properties, and commercial facilities."
+              eyebrow="Full Portfolio"
+              heading="Financing, Payments, Auto & Brokering"
+              lead="Nine specialized services structured under one holding company."
             />
             <Link
               to="/services"
@@ -368,7 +325,7 @@ export function HomePage() {
           </div>
 
           <div className="mobile-carousel -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
-            {BIOHAZARD_SERVICES.map((svc, idx) => (
+            {SERVICES.map((svc, idx) => (
               <div key={svc.slug} className="w-[82vw] shrink-0 snap-center sm:w-[360px] md:w-auto">
                 <ServiceCard service={svc} index={idx} />
               </div>
@@ -377,13 +334,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.5 "How It Works" (4-Stage Visual Stepper) */}
+      {/* How It Works (4 Stages) */}
       <section className="section-pad bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="Clear Process"
+            eyebrow="Structured Execution"
             heading="How It Works"
-            lead="A calm, structured four-stage path from your first call to full resolution."
+            lead="A disciplined four-stage process from initial consultation to closing and ongoing payment support."
           />
           <div className="mt-10">
             <ProcessSteps steps={HOW_IT_WORKS_4} columns={4} />
@@ -391,73 +348,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.6 Credentials Showcase (Dark Ink-Navy Band) */}
-      <section className="section-pad bg-ink-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CredentialsGrid compact dark />
-        </div>
-      </section>
-
-      {/* 4.7 Brokerage & Financing Feature (Blue-Mist Band) */}
-      <section className="section-pad border-y border-blue-subtle/15 bg-blue-mist">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <SectionHeader
-                eyebrow="National & Overseas Reach"
-                heading="Deal Brokering & Lending Connections Built to Close"
-                lead="We keep our brokerage mandate intentionally broad so qualified clients are never turned away—structuring domestic and overseas deals while connecting borrowers with banks and lenders."
-              />
-
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-subtle/25 bg-white px-4 py-1.5 text-xs font-semibold text-blue-subtle">
-                <Globe className="h-4 w-4 text-teal-deep" aria-hidden="true" />
-                <span>National (U.S.) · International Coverage</span>
-              </div>
-
-              <div className="mt-7">
-                <Link
-                  to="/brokerage-financing"
-                  className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-blue-subtle px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-subtle-hover"
-                >
-                  <span>Explore Brokerage &amp; Financing</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </div>
-
-            <motion.div
-              variants={prefersReducedMotion ? undefined : staggerContainerVariants}
-              initial={prefersReducedMotion ? undefined : 'hidden'}
-              whileInView={prefersReducedMotion ? undefined : 'visible'}
-              viewport={viewportOnce}
-              className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7"
-            >
-              {BROKERAGE_TILES.map((tile) => (
-                <motion.div
-                  key={tile.title}
-                  variants={prefersReducedMotion ? undefined : staggerItemVariants}
-                  className="group rounded-xl border border-charcoal/10 bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-teal hover:shadow-[0_0_24px_-6px_rgba(0,168,181,0.35)]"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-deep transition-colors group-hover:bg-teal-deep group-hover:text-white">
-                      <ServiceIcon slug={tile.slug} className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-serif text-base font-bold text-ink">{tile.title}</h3>
-                      <p className="mt-0.5 text-xs text-charcoal">{tile.subtitle}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4.8 "Why 360" + Verifiable Big Numbers (Dark Ink-Navy Band) */}
+      {/* Why 360 Brokers + Verifiable Big Numbers (Dark Ink-Navy Band) */}
       <section className="section-pad bg-ink-navy text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -465,7 +356,7 @@ export function HomePage() {
               <SectionHeader
                 theme="dark"
                 eyebrow="Why 360 Brokers LLC"
-                heading="Authoritative Standards. Results-Driven Execution."
+                heading="Holding-Company Discipline. Built to Close."
               />
               <ul className="mt-7 space-y-4">
                 {WHY_360_POINTS.map((pt) => (
@@ -480,133 +371,83 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <SiteImage
                 slot="home-why-360"
-                alt="360 Brokers LLC certified restoration and brokerage operations"
+                src="/images/business-acquisitions.jpg"
+                alt="Corporate advisory boardroom and financial strategy session"
                 category="facility"
                 aspectClass="aspect-[4/3]"
               />
             </div>
           </div>
 
-          {/* Verifiable Big-Numbers Row */}
+          {/* Verifiable Numbers Row */}
           <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             <AnimatedCounter
-              displayValue="24/7"
-              label="Emergency Dispatch"
-              sublabel="Live phone intake 365 days a year"
+              targetNumber={3}
+              displayValue="3"
+              label="Financing Solutions"
+              sublabel="Auto, personal & commercial"
             />
             <AnimatedCounter
-              targetNumber={8}
-              displayValue="8"
-              label="IICRC Areas"
-              sublabel="Certified in good standing"
-            />
-            <AnimatedCounter
-              targetNumber={9}
-              displayValue="9"
-              label="Biohazard Services"
-              sublabel="Residential & commercial protocols"
+              targetNumber={4}
+              displayValue="4"
+              label="Brokering Specialties"
+              sublabel="Contracts, real estate, M&A & goods"
             />
             <AnimatedCounter
               displayValue="U.S. + Int'l"
               label="Global Reach"
               sublabel="Domestic & overseas deal execution"
             />
+            <AnimatedCounter
+              displayValue="Secure"
+              label="Online Payments"
+              sublabel="Encrypted Stripe Payment Center"
+            />
           </div>
         </div>
       </section>
 
-      {/* 4.9 Reviews (Real Reviews Only or Intentional Illustrated Empty State) */}
-      <section className="section-pad bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeader eyebrow="Client Feedback" heading="Client Reviews" />
-            <Link
-              to="/reviews"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:underline"
-            >
-              <span>Visit reviews page</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          {reviews.length > 0 ? (
-            <div className="mt-10">
-              {showingSamples && (
-                <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-blue-subtle">
-                  Dev Preview: Sample Reviews Enabled
-                </p>
-              )}
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {reviews.map((r) => (
-                  <ReviewCard key={r.id} review={r} />
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="mt-10 rounded-2xl border border-charcoal/15 bg-paper p-8 text-center sm:p-12">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-50 text-teal-deep ring-1 ring-teal/25">
-                <MessageSquareQuote className="h-7 w-7" aria-hidden="true" />
-              </div>
-              <h3 className="mt-5 font-serif text-2xl font-bold text-ink">
-                Verified Client Reviews Coming Soon
-              </h3>
-              <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-charcoal">
-                We only publish verified feedback from real clients—never fabricated ratings or
-                testimonials. Have you worked with 360 Brokers LLC?
-              </p>
-              <div className="mt-7">
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-[46px] items-center rounded-full border border-blue-subtle bg-white px-6 py-2.5 text-sm font-semibold text-blue-subtle transition hover:bg-blue-subtle hover:text-white"
-                >
-                  Share Your Experience
-                </Link>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 4.10 Mid-Page CTA Band */}
+      {/* Mid-Page CTA Band */}
       <CTABand
-        eyebrow="24/7 Direct Line"
-        heading="Need Help Right Now? We Answer 24/7."
-        description="Every situation is different. Call our dispatch line for immediate biohazard assistance or request a confidential callback."
-        primaryCtaLabel="Request a Callback"
+        eyebrow="Advisory & Payments"
+        heading="Ready to Structure Your Financing or Settle a Payment?"
+        description="Submit a loan, vehicle, or invoice payment online or request a confidential consultation with our team."
         tone="dark"
       />
 
-      {/* 4.11 Service Areas */}
+      {/* Service Areas */}
       <section className="section-pad bg-paper">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="Where We Operate"
-            heading="Local Dispatch. Nationwide & International Reach."
-            lead="Structured to respond rapidly locally and mobilize nationwide or overseas."
+            eyebrow="Geographic Reach"
+            heading="Local, Nationwide U.S. & International"
+            lead="Structured to serve clients remotely, domestically across all 50 states, and across international borders."
           />
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)]">
               <MapPin className="h-6 w-6 text-teal-deep" aria-hidden="true" />
-              <h3 className="mt-4 font-serif text-xl font-bold text-ink">Local Service Area</h3>
+              <h3 className="mt-4 font-serif text-xl font-bold text-ink">Local Market</h3>
               <p className="mt-2 text-sm text-charcoal">
                 {site.localServiceArea !== 'TBD_LOCAL_AREA'
                   ? site.localServiceArea
-                  : 'Primary metro & surrounding counties — 24/7 rapid response.'}
+                  : 'Primary metro & regional client support for financing, auto sales/rentals, and consultations.'}
               </p>
             </div>
             <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)]">
               <Building2 className="h-6 w-6 text-teal-deep" aria-hidden="true" />
               <h3 className="mt-4 font-serif text-xl font-bold text-ink">Nationwide (U.S.)</h3>
               <p className="mt-2 text-sm text-charcoal">
-                Out-of-area commercial restoration mobilization and U.S.-wide deal brokering.
+                Lending connections, digital payment processing, and corporate deal brokering across
+                the United States.
               </p>
             </div>
             <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)]">
               <Globe className="h-6 w-6 text-blue-subtle" aria-hidden="true" />
               <h3 className="mt-4 font-serif text-xl font-bold text-ink">International</h3>
               <p className="mt-2 text-sm text-charcoal">
-                Cross-border transactions, overseas deal brokering, and requests by arrangement.
+                Cross-border transactions, overseas merchandise, and corporate acquisition
+                brokering.
               </p>
             </div>
           </div>
@@ -617,7 +458,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.12 FAQ Preview */}
+      {/* FAQ Preview */}
       <section className="section-pad bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -636,28 +477,31 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.13 Contact / Quote Two-Column Section */}
+      {/* Contact / Quote Two-Column Section */}
       <section className="section-pad border-t border-charcoal/10 bg-blue-mist/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <SectionHeader
                 eyebrow="Confidential Intake"
-                heading="Tell Us How We Can Help"
-                lead="All inquiries are strictly confidential and routed directly to our team. Every situation is different—call us or request a custom quote."
+                heading="Request Financing or a Consultation"
+                lead="All inquiries are reviewed confidentially. Tell us about your financing, vehicle, payment, or deal objective."
               />
 
               <div className="mt-8 space-y-4">
                 <div className="rounded-xl border border-charcoal/15 bg-white p-5 shadow-xs">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-soft/10 text-red-soft">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-deep">
                       <Phone className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
-                        24/7 Emergency &amp; Main Line
+                        {primaryPhone.label}
                       </p>
-                      <PhoneLink showIcon={false} className="font-serif text-lg font-bold text-ink hover:text-red-soft">
+                      <PhoneLink
+                        showIcon={false}
+                        className="font-serif text-lg font-bold text-ink hover:text-teal-deep"
+                      >
                         {primaryPhone.display}
                       </PhoneLink>
                     </div>
@@ -679,6 +523,22 @@ export function HomePage() {
                       >
                         {site.email}
                       </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-charcoal/15 bg-white p-5 shadow-xs">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-mist text-blue-subtle">
+                      <Briefcase className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
+                        Need to Pay an Agreement?
+                      </p>
+                      <Link to="/pay" className="font-semibold text-blue-subtle hover:underline">
+                        Go to Payment Center →
+                      </Link>
                     </div>
                   </div>
                 </div>

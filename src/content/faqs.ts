@@ -12,157 +12,172 @@ export interface FAQCategory {
 
 export const FAQ_CATEGORIES: FAQCategory[] = [
   {
-    id: 'biohazard-procedures',
-    title: 'Biohazard Procedures & Safety',
+    id: 'financing',
+    title: 'Financing Solutions',
     description:
-      'How our IICRC-certified technicians approach sensitive remediation, containment, and verification.',
+      'How 360 Brokers LLC structures auto, personal, and commercial financing inquiries.',
     items: [
       {
-        question: 'What does IICRC certification mean for biohazard and property restoration?',
+        question: 'What types of financing do you offer or arrange?',
         answer:
-          'The Institute of Inspection, Cleaning and Restoration Certification (IICRC) sets industry standards for safe, methodical remediation. 360 Brokers LLC is IICRC-certified in good standing across eight specialized areas, including Trauma & Crime Scene, Applied Microbial Remediation, Water Damage, Fire & Smoke Damage, Odor Control, Commercial Drying, Applied Structural Drying, and Carpet Cleaning.',
+          '360 Brokers LLC arranges and facilitates auto financing, personal loans, and business or commercial financing. We work with banks and lending partners to match qualified applicants with appropriate capital structures.',
       },
       {
-        question: 'Should family members or staff attempt to clean a biohazard scene first?',
+        question: 'Are approval or specific terms guaranteed when I apply?',
         answer:
-          'No. Standard household cleaners and consumer protective gear do not adequately address bloodborne pathogens, airborne contaminants, or porous structural materials. Staying out of the affected area protects your health and preserves the scene until trained technicians arrive.',
+          'No. All financing is subject to formal review, eligibility, and the terms of the applicable lender or agreement. Nothing on this website constitutes a commitment to lend or a guarantee of approval.',
       },
       {
-        question: 'How do you verify that a property is safe to re-enter after remediation?',
+        question: 'Why are loan rates or percentages not published on the website?',
         answer:
-          'Our teams follow structured containment, removal, cleaning, and EPA-registered disinfection protocols, followed by thorough surface and odor checks. When structural materials such as drywall or subflooring are affected, we address them directly rather than masking odors or surface residue.',
+          'Every borrower profile, asset, and commercial transaction is unique. Terms depend on the applicable lender, structure, and underwriting. Schedule a consultation or request a quote to review options for your situation.',
       },
       {
-        question: 'Can you remove and legally dispose of regulated biohazardous waste?',
+        question: 'Does submitting a consultation request pull my credit?',
         answer:
-          'Yes. Regulated medical and biohazardous waste is packaged, labeled, transported, and disposed of through compliant channels in accordance with applicable federal, state, and local regulations.',
+          'No. Submitting an online inquiry or consultation request on our website is strictly an introductory step and does not trigger a formal credit inquiry.',
       },
       {
-        question: 'Do you handle both residential homes and commercial facilities?',
+        question: 'How long does a consultation take?',
         answer:
-          'Yes. We serve private residences, multi-family properties, offices, retail spaces, industrial facilities, and institutional buildings with equal care and discretion.',
+          'An initial advisory call typically takes 15 to 30 minutes to review your objectives, timeline, and next steps.',
       },
     ],
   },
   {
-    id: 'response-times',
-    title: 'Response Times & Availability',
+    id: 'payments',
+    title: 'Online Payments & Portal',
     description:
-      'Emergency dispatch, 24/7 phone access, and mobilization across local, national, and international locations.',
+      'Using our Payment Center to pay loans, vehicle balances, deposits, and invoices.',
     items: [
       {
-        question: 'Are you really available 24/7 for emergencies?',
+        question: 'How do I make a payment online?',
         answer:
-          'Yes. Our emergency line is answered 24 hours a day, 7 days a week, including weekends and holidays. You can call us immediately or submit our urgent dispatch form for a rapid callback.',
+          'Visit our Payment Center (/pay), choose your payment type (Loan Payment, Vehicle Purchase, Vehicle Rental, Deposit, Invoice, or Other), enter your reference or agreement number and approved dollar amount, and complete checkout securely via Stripe.',
       },
       {
-        question: 'How quickly can a remediation team arrive on site?',
+        question: 'Is there a mobile app for making payments?',
         answer:
-          'Response times vary depending on your exact location, weather, road conditions, and the scope of the situation. When you call, we give you a clear, honest arrival window right away.',
+          'Our Payment Center is built as an installable web application. You can add the Payment Center directly to your smartphone home screen from your browser menu for quick, app-like access.',
       },
       {
-        question: 'Do you travel outside your immediate local area for restoration work?',
+        question: 'What payment methods are accepted?',
         answer:
-          'Yes. While we respond rapidly in our local service area, we also mobilize for larger commercial, multi-site, or specialized projects nationwide across the United States and internationally by request.',
+          'Accepted payment methods are determined by our Stripe Checkout configuration and typically include major credit and debit cards along with any additional methods enabled in Stripe.',
       },
       {
-        question: 'When can you begin cleanup after law enforcement or first responders are involved?',
+        question: 'What if I am unsure of my exact reference number or balance?',
         answer:
-          'We can coordinate with you as soon as authorities release the scene. You are welcome to call us beforehand so we can prepare a team and mobilize promptly once clearance is granted.',
+          'Call (888) 304-8808 or email 360brokerllc@gmail.com before submitting payment so our team can confirm your agreement or invoice reference.',
+      },
+      {
+        question: 'How are refunds or billing discrepancies handled?',
+        answer:
+          'Refunds, credits, and billing adjustments are governed by your applicable written agreement. Please contact us promptly with your reference number and Stripe receipt so our team can assist.',
+      },
+      {
+        question: 'Can I pay by bank transfer?',
+        answer:
+          'Yes. You can pay via ACH bank transfer using the instructions in our Payment Center (/pay#bank-transfer).',
+      },
+      {
+        question: 'How long does a bank transfer take?',
+        answer:
+          'ACH transfers typically take 1–3 business days, depending on your bank.',
+      },
+      {
+        question: 'How do I make sure my payment is matched?',
+        answer:
+          'Include your agreement, loan, or invoice reference number in the transfer memo/description field, then submit a payment notice on our Payment Center or contact us so we can match it.',
+      },
+      {
+        question: 'Do you accept wire transfers?',
+        answer:
+          'Our published bank details are for ACH transfers. For wire transfers, please call us at (888) 304-8808.',
       },
     ],
   },
   {
-    id: 'discretion-privacy',
-    title: 'Discretion, Privacy & Compassion',
+    id: 'auto-sales-rentals',
+    title: 'Auto Sales & Rentals',
     description:
-      'Protecting your privacy, dignity, and peace of mind during difficult circumstances.',
+      'Purchasing or renting vehicles through 360 Brokers LLC and managing payments.',
     items: [
       {
-        question: 'How do you protect client privacy during on-site biohazard cleanup?',
+        question: 'How do vehicle sales and rentals work with 360 Brokers LLC?',
         answer:
-          'We prioritize discreet arrivals, respectful communication, and controlled work zones. Our technicians understand that neighbors, tenants, or employees may be nearby, and we conduct every step quietly and professionally.',
+          'Clients looking to purchase or rent a vehicle can contact our team directly or request a consultation. We review current availability, structure the purchase or rental agreement, and handle deposits and ongoing payments through our Payment Center.',
       },
       {
-        question: 'Do you approach hoarding situations without judgment?',
+        question: 'Can I finance a vehicle purchase through 360 Brokers LLC?',
         answer:
-          'Always. Hoarding cleanup often involves deeply personal circumstances. We work patiently alongside homeowners, families, or estate representatives to sort belongings respectfully, clear hazards, and restore safe living conditions.',
+          'Yes. Our Auto Financing pillar works alongside Auto Sales & Rentals to coordinate financing options, subject to approval and the applicable agreement.',
       },
       {
-        question: 'Is my personal and project information kept confidential?',
+        question: 'How do I pay my vehicle purchase installment or rental balance?',
         answer:
-          'Yes. Client contact details, property records, and brokerage or financing inquiries are treated as strictly confidential and shared only as needed to fulfill your request.',
+          'Open the Payment Center, select Vehicle Purchase or Vehicle Rental under Payment Type, enter your agreement reference number, and submit your payment.',
       },
       {
-        question: 'What should I avoid sending through website forms?',
+        question: 'Why are vehicle or rental prices not listed online?',
         answer:
-          'For your security, please do not include payment card numbers, Social Security numbers, or sensitive medical records in website contact or quote forms.',
+          'Inventory and rental arrangements vary by vehicle and term. Contact us directly to discuss current availability and tailored options.',
       },
     ],
   },
   {
-    id: 'insurance-billing-payment',
-    title: 'Insurance, Quotes, Billing & Online Payments',
+    id: 'deal-brokering',
+    title: 'Corporate Deal Brokering',
     description:
-      'How custom quotes, insurance documentation, and secure invoice payments work.',
+      'Domestic U.S. and international brokering across contracts, property, acquisitions, and merchandise.',
     items: [
       {
-        question: 'Why are prices not listed on the website?',
+        question: 'What types of corporate deals does 360 Brokers LLC broker?',
         answer:
-          'Every situation is different. The scope of biohazard remediation, structural restoration, or commercial brokerage depends on site conditions, materials affected, square footage, and specific client goals. Call us or request a custom quote for a clear assessment.',
+          'We broker government contracts, real estate and property deals, business acquisitions, and commercial merchandise, and we evaluate other serious corporate opportunities on a case-by-case basis.',
       },
       {
-        question: 'Does property insurance cover biohazard or restoration services?',
+        question: 'Do you work with clients outside the United States?',
         answer:
-          'Many homeowner, commercial property, and casualty policies cover sudden biohazard, trauma, water, or fire events, though coverage varies by policy and carrier. 360 Brokers LLC is not an insurance adjuster, and we cannot guarantee coverage, but we can provide clear documentation to support your claim.',
+          'Yes. 360 Brokers LLC structures and closes transactions both nationwide across the United States and internationally.',
       },
       {
-        question: 'How do I pay an invoice or deposit online?',
+        question: 'Can you help arrange financing for a real estate deal or business acquisition?',
         answer:
-          'Once you have received an invoice or reference number from our team, visit our Pay Online page, enter your invoice reference and approved dollar amount, and complete checkout securely via Stripe.',
+          'Yes. Because we operate corporate finance and deal brokering under one holding company, we can coordinate capital introductions alongside transaction structuring.',
       },
       {
-        question: 'Is my card information stored by 360 Brokers LLC?',
+        question: 'How do I submit a deal for review?',
         answer:
-          'No. Online payments are processed directly by Stripe using encrypted checkout. 360 Brokers LLC never collects or stores your payment card details on our servers.',
+          'Use our Request Financing / Consultation form or book a dedicated consultation to share an executive summary of your transaction.',
       },
       {
-        question: 'What is your policy on payment corrections or refunds?',
+        question: 'Do you help with RFP writing, grant proposals, or business plans?',
         answer:
-          'If you notice a billing discrepancy or need to discuss an invoice or deposit refund, please contact us promptly by phone or email with your invoice reference number so our team can review it with you. (Note: detailed refund terms are outlined in our Terms of Service, subject to client/legal review.)',
+          '360 Brokers LLC focuses on deal brokering and commercial financing connections. For RFP writing, business plans, grant proposals, and other government contract preparation support, you can reach out to SAMHelp at samhelp.net.',
       },
     ],
   },
   {
-    id: 'brokerage-financing',
-    title: 'Brokerage & Financing Division',
+    id: 'privacy-security',
+    title: 'Privacy, Confidentiality & Security',
     description:
-      'How we broker domestic and international deals and connect clients with lending partners.',
+      'How we safeguard client data, transaction confidentiality, and payment security.',
     items: [
       {
-        question: 'What types of deals does 360 Brokers LLC broker?',
+        question: 'Is my payment card information secure?',
         answer:
-          'We broker a broad range of transactions, including government contracts, real estate and property deals, business acquisitions, and commercial merchandise. If you have a serious transaction outside those categories, reach out—our model is built to evaluate diverse opportunities.',
+          'Yes. All online payments are processed securely by Stripe using encrypted checkout. 360 Brokers LLC never stores your card details on our servers.',
       },
       {
-        question: 'Is 360 Brokers LLC a direct lender?',
+        question: 'How do you protect confidentiality on corporate deals and financing inquiries?',
         answer:
-          'No. 360 Brokers LLC is a brokerage that connects clients with third-party banks and lending partners. All financing is subject to lender approval, underwriting, terms, and eligibility.',
+          'Client identities, financial profiles, and transaction details are treated as strictly confidential and shared only with authorized parties as needed to advance your request.',
       },
       {
-        question: 'What kinds of financing can you help clients explore?',
+        question: 'What information should I avoid entering into general contact forms?',
         answer:
-          'Through our network of banks and lending partners, we help connect individuals and businesses seeking auto financing, home financing, personal loans, and business or commercial financing.',
-      },
-      {
-        question: 'Do you work with international clients and overseas transactions?',
-        answer:
-          'Yes. A core strength of 360 Brokers LLC is our ability to close deals both nationwide across the United States and internationally overseas.',
-      },
-      {
-        question: 'How do I start a brokerage or financing conversation?',
-        answer:
-          'You can submit a consultation request online or call our team directly. We review your objectives, outline the path forward, and match your request with the appropriate deal partners or lending institutions.',
+          'Please do not include payment card numbers, Social Security numbers, bank account numbers, or sensitive identification documents in general website forms.',
       },
     ],
   },

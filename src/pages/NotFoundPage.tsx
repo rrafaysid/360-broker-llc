@@ -24,7 +24,7 @@ export function NotFoundPage() {
           </h1>
           <p className="mt-4 text-base text-white/80">
             The page you’re looking for may have moved. You can return home, explore our services,
-            or call our 24/7 line directly.
+            or call our advisory line directly.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3.5">
             <Link
@@ -33,9 +33,7 @@ export function NotFoundPage() {
             >
               Return Home
             </Link>
-            <PhoneLink className="min-h-[48px] rounded-full bg-red-soft px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-soft-hover">
-              Call 24/7 Line
-            </PhoneLink>
+            <PhoneLink className="min-h-[48px] rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-ink-navy" />
           </div>
         </div>
       </section>

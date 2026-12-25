@@ -1,15 +1,5 @@
 import { getActivePhones, getActiveSocials, site } from '@/config/site';
-
-export const IICRC_CERTIFIED_AREAS = [
-  'Water Damage Restoration',
-  'Fire & Smoke Damage Restoration',
-  'Trauma & Crime Scene',
-  'Odor Control',
-  'Applied Microbial Remediation',
-  'Commercial Drying',
-  'Applied Structural Drying',
-  'Carpet Cleaning',
-] as const;
+import { SERVICES } from '@/content/services';
 
 export function buildOrganizationJsonLd() {
   const phones = getActivePhones();
@@ -17,28 +7,14 @@ export function buildOrganizationJsonLd() {
 
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'LocalBusiness'],
+    '@type': ['Organization', 'FinancialService'],
     name: site.name,
     url: site.siteUrl,
     logo: `${site.siteUrl}/brand/logo-360.jpg`,
     email: site.email,
     telephone: phones.map((p) => p.e164),
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday',
-        ],
-        opens: '00:00',
-        closes: '23:59',
-      },
-    ],
+    description:
+      'Holding company providing corporate finance, deal brokering, lending connections, auto sales and rentals, and online payment services across the U.S. and internationally.',
     areaServed: [
       ...(site.localServiceArea && site.localServiceArea !== 'TBD_LOCAL_AREA'
         ? [{ '@type': 'Place', name: site.localServiceArea }]
@@ -59,11 +35,17 @@ export function buildOrganizationJsonLd() {
         }
       : {}),
     ...(socials.length > 0 ? { sameAs: socials } : {}),
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: 'certification',
-      name: 'IICRC Certified in Good Standing',
-      description: `Certified areas: ${IICRC_CERTIFIED_AREAS.join(', ')}`,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: '360 Brokers LLC Financial & Brokerage Services',
+      itemListElement: SERVICES.map((svc) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: svc.title,
+          url: `${site.siteUrl}/services/${svc.slug}`,
+        },
+      })),
     },
   };
 }

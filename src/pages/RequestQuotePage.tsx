@@ -6,14 +6,14 @@ import { buildBreadcrumbJsonLd } from '@/lib/seo';
 export function RequestQuotePage() {
   const breadcrumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Request a Quote', path: '/request-quote' },
+    { name: 'Request Financing / Consultation', path: '/request-quote' },
   ];
 
   return (
     <>
       <SEO
-        title="Request a Custom Quote | 360 Brokers LLC"
-        description="Request a confidential custom quote for biohazard remediation, property restoration, or deal brokering and financing."
+        title="Request Financing or Consultation | 360 Brokers LLC"
+        description="Submit a confidential financing, vehicle, payment, or corporate deal brokering consultation request to 360 Brokers LLC."
         path="/request-quote"
         jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
       />
@@ -21,9 +21,10 @@ export function RequestQuotePage() {
       <PageHero
         breadcrumbs={breadcrumbs}
         eyebrow="Confidential Intake"
-        title="Request a"
-        italicAccent="Custom Quote"
-        description="Every situation is different. Share a few details below and our team will respond promptly—or call our 24/7 line directly for immediate assistance."
+        title="Request Financing or a"
+        italicAccent="Consultation"
+        description="Every transaction is structured individually. Share a few details below and our advisory team will follow up promptly."
+        backgroundImage="/images/payment-services.jpg"
       />
 
       <section className="section-pad bg-paper">

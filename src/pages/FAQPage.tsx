@@ -15,19 +15,18 @@ export function FAQPage() {
     <>
       <SEO
         title="Frequently Asked Questions | 360 Brokers LLC"
-        description="Answers on biohazard cleanup procedures, 24/7 response times, discretion, insurance billing, online payments, and deal brokering."
+        description="Answers on financing solutions, online payments, auto sales and rentals, corporate deal brokering, and client confidentiality."
         path="/faq"
         jsonLd={[buildBreadcrumbJsonLd(breadcrumbs), buildFaqJsonLd(ALL_FAQS)]}
       />
 
       <PageHero
         breadcrumbs={breadcrumbs}
-        eyebrow="Helpful Answers"
+        eyebrow="Client Information"
         title="Frequently Asked"
         italicAccent="Questions"
-        description="Clear, plain-English answers about our biohazard remediation protocols, 24/7 emergency dispatch, online invoice payments, and brokerage division."
-        secondaryCtaLabel="Request a Quote"
-        secondaryCtaTo="/request-quote"
+        description="Clear, direct answers about our financing connections, online Payment Center, auto sales and rentals, and corporate deal brokering."
+        backgroundImage="/images/business-acquisitions.jpg"
       />
 
       <section className="border-b border-charcoal/10 bg-white py-5">
@@ -61,8 +60,8 @@ export function FAQPage() {
       </section>
 
       <CTABand
-        heading="Still Have a Question?"
-        description="Every situation is different. Call us 24/7 or request a custom quote and speak with our team directly."
+        heading="Have a Specific Question?"
+        description="Speak directly with our advisory team or request a confidential consultation online."
         tone="dark"
       />
     </>

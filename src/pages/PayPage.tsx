@@ -1,247 +1,164 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2, Lock, ShieldCheck } from 'lucide-react';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { paymentSchema } from '@shared/schemas';
-import type { PaymentInput } from '@shared/types';
+import { CreditCard, ShieldCheck, Smartphone } from 'lucide-react';
+import { BankTransferNoticeForm } from '@/components/forms/BankTransferNoticeForm';
+import { BankTransferDetails } from '@/components/ui/BankTransferDetails';
 import { PageHero } from '@/components/ui/PageHero';
 import { PhoneLink } from '@/components/ui/PhoneLink';
+import { ProcessSteps } from '@/components/ui/ProcessSteps';
+import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SEO } from '@/components/ui/SEO';
-import { createCheckoutSession, isPaymentsConfigured } from '@/lib/payments';
+import { site } from '@/config/site';
 import { buildBreadcrumbJsonLd } from '@/lib/seo';
 
-export function PayPage() {
-  const configured = isPaymentsConfigured();
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
+const HOW_PAYMENTS_WORK = [
+  {
+    title: 'Choose Payment Method',
+    description:
+      'Send an ACH bank transfer using our PNC Bank details or contact us to arrange payment.',
+  },
+  {
+    title: 'Include Reference & Amount',
+    description:
+      'Provide your agreement, loan, or invoice number and the exact USD amount from your statement.',
+  },
+  {
+    title: 'Confirmation & Matching',
+    description:
+      'For ACH transfers, submit the notice form below or call us so we can match your payment.',
+  },
+];
 
+export function PayPage() {
   const breadcrumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Pay Online', path: '/pay' },
+    { name: 'Payment Center', path: '/pay' },
   ];
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<PaymentInput>({
-    resolver: zodResolver(paymentSchema),
-    defaultValues: {
-      payerName: '',
-      email: '',
-      phone: '',
-      invoiceReference: '',
-      amountUsd: undefined,
-      note: '',
-      website: '',
-    },
-  });
-
-  async function onSubmit(values: PaymentInput) {
-    setSubmitting(true);
-    setErrorMsg('');
-    try {
-      const session = await createCheckoutSession(values);
-      window.location.assign(session.url);
-    } catch (err) {
-      setSubmitting(false);
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'Unable to start secure checkout. Please call us to arrange payment.'
-      );
-    }
-  }
 
   return (
     <>
       <SEO
-        title="Pay Invoice or Deposit Online | 360 Brokers LLC"
-        description="Securely pay an approved invoice or deposit for 360 Brokers LLC via Stripe Checkout."
+        title="Payment Center | Pay Online or by ACH Bank Transfer | 360 Brokers LLC"
+        description="Submit loan payments, vehicle purchase balances, auto rental payments, deposits, and invoices by ACH bank transfer."
         path="/pay"
         jsonLd={buildBreadcrumbJsonLd(breadcrumbs)}
       />
 
       <PageHero
         breadcrumbs={breadcrumbs}
-        eyebrow="Client Billing Portal"
-        title="Pay an Invoice or"
-        italicAccent="Deposit Online"
-        description="Enter your invoice or reference number and the approved USD amount provided by our team. You will be redirected to Stripe’s encrypted checkout."
+        eyebrow="Payment Center"
+        title="Make a"
+        italicAccent="Payment"
+        description="Send an ACH bank transfer or contact our team to arrange payment. Enter your agreement or invoice reference number in your transfer memo."
+        primaryCtaLabel="Payments Overview"
+        primaryCtaTo="/payments"
+        backgroundImage="/images/payment-services.jpg"
       />
 
       <section className="section-pad bg-paper">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          {!configured ? (
-            <div className="rounded-2xl border border-charcoal/15 bg-white p-8 text-center shadow-[var(--shadow-glass)] sm:p-12">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-50 text-teal-deep">
-                <ShieldCheck className="h-7 w-7" aria-hidden="true" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Prompt-free web app home screen hint */}
+          <div className="mb-8 flex items-start gap-3 rounded-2xl border border-teal/25 bg-teal-50/70 p-4 text-xs leading-relaxed text-ink">
+            <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-teal-deep" aria-hidden="true" />
+            <p>
+              <strong>Quick Mobile Access:</strong> Add this page to your home screen from your
+              browser menu to use the Payment Center like an app.
+            </p>
+          </div>
+
+          {/* Two Payment Options Side by Side */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
+            <BankTransferDetails id="bank-transfer" />
+
+            <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-glass)] sm:p-8">
+              <div className="mb-6 flex items-start gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-mist text-blue-subtle">
+                  <CreditCard className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-subtle">
+                    Card &amp; Digital Checkout
+                  </p>
+                  <h2 className="mt-0.5 font-serif text-xl font-bold text-ink sm:text-2xl">
+                    Pay Online
+                  </h2>
+                </div>
               </div>
-              <h2 className="mt-4 font-serif text-2xl font-bold text-ink">
-                Online Payments Are Being Activated
-              </h2>
-              <p className="mt-3 text-base text-charcoal">
-                Online payments are being activated. Please call us to arrange payment with your
-                invoice reference number.
-              </p>
-              <div className="mt-6 flex justify-center">
-                <PhoneLink className="min-h-[48px] rounded-full bg-red-soft px-6 py-3 text-base font-semibold text-white hover:bg-red-soft-hover">
-                  Call to Arrange Payment
-                </PhoneLink>
+
+              <div className="rounded-xl border border-charcoal/10 bg-paper p-6 text-center">
+                <ShieldCheck className="mx-auto h-9 w-9 text-teal-deep" aria-hidden="true" />
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-teal-deep">
+                  Coming Soon
+                </p>
+                <h3 className="mt-1 font-serif text-lg font-bold text-ink">
+                  Online Card Checkout Is Being Activated
+                </h3>
+                <p className="mt-2 text-sm text-charcoal">
+                  Online payments are being activated. Please use{' '}
+                  <a href="#bank-transfer" className="font-semibold text-teal-deep underline">
+                    Pay by Bank Transfer (ACH)
+                  </a>{' '}
+                  or call us to arrange payment.
+                </p>
+                <div className="mt-5 flex justify-center">
+                  <PhoneLink className="min-h-[44px] rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink-navy">
+                    Call to Arrange Payment
+                  </PhoneLink>
+                </div>
               </div>
             </div>
-          ) : (
-            <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-glass)] sm:p-10">
-              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-                <div className="hidden" aria-hidden="true">
-                  <label htmlFor="pay-website">Website</label>
-                  <input
-                    id="pay-website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    {...register('website')}
-                  />
-                </div>
+          </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="pay-name" className="block text-sm font-semibold text-ink">
-                      Payer Full Name <span className="text-red-soft">*</span>
-                    </label>
-                    <input
-                      id="pay-name"
-                      type="text"
-                      autoComplete="name"
-                      {...register('payerName')}
-                      className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
-                    />
-                    {errors.payerName && (
-                      <p className="mt-1 text-xs text-red-soft">{errors.payerName.message}</p>
-                    )}
-                  </div>
+          {/* Optional Notify Us of a Bank Transfer Mini-Form */}
+          <div className="mt-10 rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-subtle">
+                Optional Confirmation
+              </p>
+              <h2 className="mt-1 font-serif text-xl font-bold text-ink sm:text-2xl">
+                Notify Us of a Bank Transfer
+              </h2>
+              <p className="mt-1.5 text-sm text-charcoal">
+                Already initiated an ACH transfer? Share your payment reference and date sent so our
+                team can match it promptly.
+              </p>
+            </div>
+            <div className="mt-6">
+              <BankTransferNoticeForm />
+            </div>
+          </div>
 
-                  <div>
-                    <label htmlFor="pay-email" className="block text-sm font-semibold text-ink">
-                      Receipt Email Address <span className="text-red-soft">*</span>
-                    </label>
-                    <input
-                      id="pay-email"
-                      type="email"
-                      autoComplete="email"
-                      {...register('email')}
-                      className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
-                    />
-                    {errors.email && (
-                      <p className="mt-1 text-xs text-red-soft">{errors.email.message}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="pay-phone" className="block text-sm font-semibold text-ink">
-                      Phone Number (Optional)
-                    </label>
-                    <input
-                      id="pay-phone"
-                      type="tel"
-                      autoComplete="tel"
-                      {...register('phone')}
-                      className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
-                    />
-                    {errors.phone && (
-                      <p className="mt-1 text-xs text-red-soft">{errors.phone.message}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="pay-reference" className="block text-sm font-semibold text-ink">
-                      Invoice / Reference Number <span className="text-red-soft">*</span>
-                    </label>
-                    <input
-                      id="pay-reference"
-                      type="text"
-                      placeholder="e.g., INV-1042"
-                      {...register('invoiceReference')}
-                      className="mt-1.5 min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
-                    />
-                    {errors.invoiceReference && (
-                      <p className="mt-1 text-xs text-red-soft">
-                        {errors.invoiceReference.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="pay-amount" className="block text-sm font-semibold text-ink">
-                    Payment Amount (USD) <span className="text-red-soft">*</span>
-                  </label>
-                  <div className="relative mt-1.5">
-                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-semibold text-charcoal">
-                      $
-                    </span>
-                    <input
-                      id="pay-amount"
-                      type="number"
-                      step="0.01"
-                      min="1"
-                      placeholder="0.00"
-                      {...register('amountUsd', { valueAsNumber: true })}
-                      className="min-h-[50px] w-full rounded-xl border border-charcoal/25 bg-white py-2.5 pr-4 pl-8 text-base text-ink focus:border-teal-deep focus:outline-none"
-                    />
-                  </div>
-                  {errors.amountUsd && (
-                    <p className="mt-1 text-xs text-red-soft">{errors.amountUsd.message}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="pay-note" className="block text-sm font-semibold text-ink">
-                    Payment Note (Optional)
-                  </label>
-                  <textarea
-                    id="pay-note"
-                    rows={2}
-                    placeholder="Optional property address or memo"
-                    {...register('note')}
-                    className="mt-1.5 w-full rounded-xl border border-charcoal/25 bg-white px-4 py-2.5 text-base text-ink focus:border-teal-deep focus:outline-none"
-                  />
-                  {errors.note && (
-                    <p className="mt-1 text-xs text-red-soft">{errors.note.message}</p>
-                  )}
-                </div>
-
-                {errorMsg && (
-                  <p
-                    role="alert"
-                    className="rounded-xl bg-red-soft/10 px-4 py-3 text-sm font-medium text-red-soft"
-                  >
-                    {errorMsg}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-blue-subtle px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-blue-subtle-hover disabled:opacity-60"
+          {(site.appLinks.ios || site.appLinks.android) && (
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {site.appLinks.ios && (
+                <a
+                  href={site.appLinks.ios}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-charcoal/20 bg-white px-4 py-2 text-xs font-semibold text-ink hover:border-teal-deep"
                 >
-                  {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                  <span>
-                    {submitting ? 'Redirecting to Secure Checkout...' : 'Continue to Secure Checkout'}
-                  </span>
-                </button>
-
-                <div className="flex items-start gap-2.5 rounded-xl border border-charcoal/10 bg-paper p-4 text-xs leading-relaxed text-charcoal">
-                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-teal-deep" aria-hidden="true" />
-                  <p>
-                    <strong>Payments are processed securely by Stripe.</strong> We never store your
-                    card details. Need help with an invoice? Call us at{' '}
-                    <PhoneLink showIcon={false} className="font-semibold text-teal-deep underline" />.
-                  </p>
-                </div>
-              </form>
+                  Download on App Store
+                </a>
+              )}
+              {site.appLinks.android && (
+                <a
+                  href={site.appLinks.android}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-charcoal/20 bg-white px-4 py-2 text-xs font-semibold text-ink hover:border-teal-deep"
+                >
+                  Get it on Google Play
+                </a>
+              )}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-charcoal/10 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader eyebrow="3 Simple Steps" heading="How Payments Work" />
+          <div className="mt-10">
+            <ProcessSteps steps={HOW_PAYMENTS_WORK} columns={3} />
+          </div>
         </div>
       </section>
     </>

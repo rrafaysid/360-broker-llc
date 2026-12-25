@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { EmergencyBar } from './EmergencyBar';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { MobileCallBar } from './MobileCallBar';
 import { PhoneLineSheet } from './PhoneLineSheet';
+import { UtilityBar } from './UtilityBar';
 
 interface LayoutProps {
   children: ReactNode;
@@ -17,7 +17,7 @@ export function Layout({ children }: LayoutProps) {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <EmergencyBar />
+      <UtilityBar />
       <Header onOpenPhoneSheet={() => setPhoneSheetOpen(true)} />
       <main id="main-content" className="flex-1">
         {children}

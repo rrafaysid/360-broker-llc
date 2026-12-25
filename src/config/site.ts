@@ -21,21 +21,26 @@ export interface SocialConfig {
   tiktok: string;
 }
 
+export interface LicenseItem {
+  label: string;
+  number: string;
+}
+
 export const site = {
   name: '360 Brokers LLC',
   handle: '360brokerllc',
   // Pending client approval
-  tagline: 'Deals Brokered. Properties Restored. 360° of Service.',
+  tagline: 'Corporate Finance. Brokerage. Payments.',
   phones: [
     {
-      label: '24/7 Emergency & Main',
-      display: '754-224-0742',
-      e164: '+17542240742',
+      label: 'Main & Advisory Line',
+      display: '(888) 304-8808',
+      e164: '+18883048808',
       primary: true,
     },
-    // Client will add a dedicated new-leads line soon; uncomment and fill to activate everywhere:
+    // Client may add a second dedicated line; uncomment and fill to activate everywhere:
     // {
-    //   label: 'New Leads Line',
+    //   label: 'Client Desk',
     //   display: '',
     //   e164: '',
     //   primary: false,
@@ -52,9 +57,28 @@ export const site = {
     youtube: '',
     tiktok: '',
   } as SocialConfig,
-  hours: 'Emergency response 24/7',
+  hours: 'TBD_HOURS', // Hidden in UI until client confirms business hours
   localServiceArea: 'TBD_LOCAL_AREA', // Replace with client's primary metro/county once confirmed
   siteUrl: import.meta.env.VITE_SITE_URL || 'https://360brokersllc.com',
+  appLinks: {
+    ios: '',
+    android: '',
+  },
+  licenses: [] as LicenseItem[], // Shown only if provided
+  partners: {
+    samhelp: {
+      name: 'SAMHelp',
+      url: 'https://samhelp.net',
+      services: 'RFP writing, business plans, grant proposals',
+    },
+  },
+  bank: {
+    name: 'PNC Bank',
+    accountName: '360 BROKER LLC',
+    routing: '021052053',
+    accountNumber: '30422898',
+    method: 'ACH',
+  },
 } as const;
 
 export function getActivePhones(): PhoneLine[] {

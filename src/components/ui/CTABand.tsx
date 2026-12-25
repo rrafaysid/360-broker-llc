@@ -9,17 +9,21 @@ interface CTABandProps {
   description: string;
   primaryCtaLabel?: string;
   primaryCtaTo?: string;
-  showEmergencyCall?: boolean;
+  secondaryCtaLabel?: string;
+  secondaryCtaTo?: string;
+  showPhone?: boolean;
   tone?: 'paper' | 'mist' | 'dark';
 }
 
 export function CTABand({
-  eyebrow = 'Ready When You Are',
+  eyebrow = 'Advisory & Payments',
   heading,
   description,
-  primaryCtaLabel = 'Request a Free Quote',
+  primaryCtaLabel = 'Request a Consultation',
   primaryCtaTo = '/request-quote',
-  showEmergencyCall = true,
+  secondaryCtaLabel = 'Make a Payment',
+  secondaryCtaTo = '/pay',
+  showPhone = false,
   tone = 'dark',
 }: CTABandProps) {
   const isDark = tone === 'dark';
@@ -53,18 +57,9 @@ export function CTABand({
         </div>
 
         <div className="flex flex-wrap items-center gap-3.5">
-          {showEmergencyCall && (
-            <PhoneLink className="min-h-[48px] rounded-full bg-red-soft px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-red-soft-hover">
-              Call 24/7 Line
-            </PhoneLink>
-          )}
           <Link
             to={primaryCtaTo}
-            className={`group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition ${
-              isDark
-                ? 'border border-white/30 bg-white/10 text-white backdrop-blur-xs hover:bg-white hover:text-ink-navy'
-                : 'bg-blue-subtle text-white hover:bg-blue-subtle-hover'
-            }`}
+            className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-ink-navy shadow-md transition hover:bg-white"
           >
             <span>{primaryCtaLabel}</span>
             <ArrowRight
@@ -72,6 +67,26 @@ export function CTABand({
               aria-hidden="true"
             />
           </Link>
+          {showPhone ? (
+            <PhoneLink
+              className={`min-h-[48px] rounded-full px-6 py-3 text-sm font-semibold transition ${
+                isDark
+                  ? 'border border-white/30 bg-white/10 text-white hover:bg-white hover:text-ink-navy'
+                  : 'border border-blue-subtle text-blue-subtle hover:bg-blue-subtle hover:text-white'
+              }`}
+            />
+          ) : (
+            <Link
+              to={secondaryCtaTo}
+              className={`inline-flex min-h-[48px] items-center rounded-full px-6 py-3 text-sm font-semibold transition ${
+                isDark
+                  ? 'border border-white/30 bg-white/10 text-white backdrop-blur-xs hover:bg-white hover:text-ink-navy'
+                  : 'bg-blue-subtle text-white hover:bg-blue-subtle-hover'
+              }`}
+            >
+              {secondaryCtaLabel}
+            </Link>
+          )}
         </div>
       </div>
     </section>

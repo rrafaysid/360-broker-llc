@@ -1,32 +1,50 @@
 import { CheckCircle2 } from 'lucide-react';
-import { CredentialsGrid } from '@/components/ui/CredentialsGrid';
 import { CTABand } from '@/components/ui/CTABand';
 import { PageHero } from '@/components/ui/PageHero';
+import { ProcessSteps } from '@/components/ui/ProcessSteps';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SEO } from '@/components/ui/SEO';
 import { SiteImage } from '@/components/ui/SiteImage';
 import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo';
 
-const DIFFERENTIATORS = [
+const PILLARS_SUMMARY = [
   {
-    title: 'U.S. & Overseas Deal Execution',
+    title: 'Financing Solutions',
     description:
-      '360 Brokers LLC structures and closes transactions both nationwide across the United States and internationally.',
+      'Connecting individuals and enterprises with banking and lending partners for auto, personal, and commercial financing.',
   },
   {
-    title: 'One Trusted Partner for Property & Finance',
+    title: 'Payment Services',
     description:
-      'From certified biohazard remediation to commercial brokering and lending partner connections, clients rely on one accountable firm.',
+      'An encrypted, installable online Payment Center for loan installments, vehicle purchases, auto rentals, deposits, and invoices.',
   },
   {
-    title: 'Certified Standards & Discretion',
+    title: 'Auto Sales & Rentals',
     description:
-      'Our restoration division maintains active IICRC certification in good standing across eight specialized disciplines.',
+      'Vehicle acquisition and rental solutions supported by coordinated financing and convenient portal payments.',
   },
   {
-    title: 'Results-Driven & Built to Close',
+    title: 'Corporate Deal Brokering',
     description:
-      'We keep our brokerage mandate broad so serious opportunities are evaluated on merit—never turned away prematurely.',
+      'Structuring and closing government contracts, real estate transactions, business acquisitions, and commercial merchandise deals.',
+  },
+];
+
+const OUR_APPROACH = [
+  {
+    title: 'Listen',
+    description:
+      'Every engagement begins with a confidential conversation to understand your capital, vehicle, or transaction objectives.',
+  },
+  {
+    title: 'Structure',
+    description:
+      'We organize documentation, align qualified counterparties or lending partners, and clarify terms before commitment.',
+  },
+  {
+    title: 'Execute',
+    description:
+      'From funding and closing to ongoing portal payments, we stay focused on delivering reliable, measurable outcomes.',
   },
 ];
 
@@ -39,41 +57,41 @@ export function AboutPage() {
   return (
     <>
       <SEO
-        title="About 360 Brokers LLC | Certified Restoration & Brokerage"
-        description="Learn about 360 Brokers LLC: an IICRC-certified biohazard restoration firm and national/international deal brokerage built to close."
+        title="About 360 Brokers LLC | Corporate Finance & Holding Company"
+        description="Learn about 360 Brokers LLC: a diversified holding company providing corporate finance, deal brokering, lending connections, and payment services."
         path="/about"
         jsonLd={[buildOrganizationJsonLd(), buildBreadcrumbJsonLd(breadcrumbs)]}
       />
 
       <PageHero
         breadcrumbs={breadcrumbs}
-        eyebrow="About the Firm"
-        title="Built to Restore Properties."
-        italicAccent="Built to Close Deals."
-        description="360 Brokers LLC unites two high-trust disciplines under one institutional standard: IICRC-certified biohazard remediation and domestic/international deal brokering."
-        secondaryCtaLabel="Request a Quote"
-        secondaryCtaTo="/request-quote"
+        eyebrow="About the Holding Company"
+        title="Corporate Finance."
+        italicAccent="Structured to Close."
+        description="360 Brokers LLC is a diversified holding company providing corporate finance, deal brokering, lending connections, and payment services across the U.S. and internationally."
+        backgroundImage="/images/business-acquisitions.jpg"
       />
 
       <section className="section-pad bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-4 lg:col-span-7">
-            <SectionHeader eyebrow="Our Mission" heading="Authoritative Care & Execution" />
+            <SectionHeader eyebrow="Who We Are" heading="A Diversified Financial Holding Firm" />
             <p className="text-base leading-relaxed text-charcoal sm:text-lg">
-              Whether a family needs compassionate, discreet trauma cleanup at 2:00 a.m. or a
-              business seeks a results-driven partner to broker a commercial transaction or connect
-              with lending institutions, 360 Brokers LLC delivers steady, authoritative execution.
+              360 Brokers LLC brings together four complementary financial pillars under one
+              institution: structured financing connections, an online payment center, auto sales
+              and rentals, and corporate deal brokering.
             </p>
             <p className="text-base leading-relaxed text-charcoal">
-              We operate with strict confidentiality, verified restoration credentials, and a broad
-              brokerage mandate designed to move qualified opportunities forward both across the
-              United States and overseas.
+              Operating both nationwide across the United States and internationally, we work with
+              banks, lending partners, and commercial principals to move qualified transactions
+              from initial consultation to closing with composure and discretion.
             </p>
           </div>
           <div className="lg:col-span-5">
             <SiteImage
               slot="about-firm"
-              alt="360 Brokers LLC corporate and restoration operations"
+              src="/images/business-acquisitions.jpg"
+              alt="Corporate boardroom meeting table and glass architecture"
               category="facility"
               aspectClass="aspect-[4/3]"
             />
@@ -83,10 +101,10 @@ export function AboutPage() {
 
       <section className="section-pad border-y border-charcoal/10 bg-paper">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader eyebrow="Our Approach" heading="What Sets Us Apart" />
+          <SectionHeader eyebrow="What We Do" heading="Four Integrated Pillars" />
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {DIFFERENTIATORS.map((item) => (
+            {PILLARS_SUMMARY.map((item) => (
               <div
                 key={item.title}
                 className="flex items-start gap-4 rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
@@ -104,16 +122,19 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="section-pad bg-ink-navy text-white">
+      <section className="section-pad bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CredentialsGrid dark />
+          <SectionHeader eyebrow="Our Approach" heading="Listen · Structure · Execute" />
+          <div className="mt-10">
+            <ProcessSteps steps={OUR_APPROACH} columns={3} />
+          </div>
         </div>
       </section>
 
       <CTABand
         heading="Speak With 360 Brokers LLC"
-        description="Call our 24/7 line for immediate restoration dispatch or request a consultation for brokerage and financing."
-        tone="mist"
+        description="Request a confidential consultation for financing or deal brokering, or visit our Payment Center."
+        tone="dark"
       />
     </>
   );

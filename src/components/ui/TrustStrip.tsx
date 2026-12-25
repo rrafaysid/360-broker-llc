@@ -1,32 +1,32 @@
-import { Clock, Globe, Lock, ShieldCheck } from 'lucide-react';
+import { Globe, Landmark, Lock, ShieldCheck } from 'lucide-react';
 
 const TRUST_ITEMS = [
   {
-    icon: Clock,
-    title: '24/7/365 Response',
-    subtitle: 'Immediate live phone intake day or night',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'IICRC Certified (8 Areas)',
-    subtitle: 'In good standing across restoration & trauma',
-  },
-  {
     icon: Globe,
-    title: 'U.S. & International',
-    subtitle: 'Serving clients nationwide and overseas',
+    title: 'U.S. & International Reach',
+    subtitle: 'Corporate finance & brokering across borders',
   },
   {
     icon: Lock,
-    title: 'Discreet & Documented',
-    subtitle: 'Respectful care with insurance-ready records',
+    title: 'Secure Online Payments',
+    subtitle: 'Encrypted Stripe checkout for loans, autos & invoices',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Confidential Consultations',
+    subtitle: 'Private-bank discretion on every inquiry',
+  },
+  {
+    icon: Landmark,
+    title: 'Multiple Lending Partners',
+    subtitle: 'Connections across banks and capital institutions',
   },
 ];
 
 export function TrustStrip() {
   return (
     <section
-      aria-label="Company credentials and commitments"
+      aria-label="Company commitments"
       className="border-y border-charcoal/10 bg-paper"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-charcoal/10 px-4 sm:px-6 lg:grid-cols-4 lg:divide-y-0 lg:divide-x lg:px-8">

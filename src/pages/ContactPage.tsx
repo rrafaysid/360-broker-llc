@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { InquiryForm } from '@/components/forms/InquiryForm';
 import { MapEmbed } from '@/components/ui/MapEmbed';
 import { PageHero } from '@/components/ui/PageHero';
+import { PartnerNote } from '@/components/ui/PartnerNote';
 import { SEO } from '@/components/ui/SEO';
+import { SiteImage } from '@/components/ui/SiteImage';
 import { getActivePhones, getActiveSocials, site } from '@/config/site';
 import { trackPhoneClick } from '@/lib/analytics';
 import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo';
@@ -19,8 +21,8 @@ export function ContactPage() {
   return (
     <>
       <SEO
-        title="Contact 360 Brokers LLC | 24/7 Line & Inquiries"
-        description="Contact 360 Brokers LLC 24/7 by phone at 754-224-0742 or email at 360brokerllc@gmail.com. Request a quote, book a consultation, or pay an invoice."
+        title="Contact 360 Brokers LLC | Advisory & Client Support"
+        description="Contact 360 Brokers LLC by phone at (888) 304-8808 or email at 360brokerllc@gmail.com for financing, corporate deal brokering, auto sales/rentals, and payment support."
         path="/contact"
         jsonLd={[buildOrganizationJsonLd(), buildBreadcrumbJsonLd(breadcrumbs)]}
       />
@@ -30,22 +32,28 @@ export function ContactPage() {
         eyebrow="Get in Touch"
         title="Contact"
         italicAccent="360 Brokers LLC"
-        description="Reach us 24/7 for emergency biohazard dispatch, or send a general inquiry for restoration, deal brokering, or financing connections."
-        secondaryCtaLabel="Request a Quote"
-        secondaryCtaTo="/request-quote"
+        description="Connect with our team regarding financing solutions, vehicle sales or rentals, corporate deal brokering, or online payment assistance."
+        backgroundImage="/images/business-acquisitions.jpg"
       />
 
       <section className="section-pad bg-paper">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Contact Details */}
           <div className="space-y-6 lg:col-span-5">
+            <SiteImage
+              slot="contact-office"
+              src="/images/business-acquisitions.jpg"
+              alt="Modern corporate reception and client advisory office"
+              aspectClass="aspect-[16/10]"
+            />
+
             <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
               <h2 className="font-serif text-xl font-bold text-ink">Direct Contact</h2>
 
               <div className="mt-5 space-y-4 text-sm">
                 {phones.map((p) => (
                   <div key={p.e164} className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-soft/10 text-red-soft">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-deep">
                       <Phone className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
@@ -55,7 +63,7 @@ export function ContactPage() {
                       <a
                         href={`tel:${p.e164}`}
                         onClick={() => trackPhoneClick(p.label, p.display)}
-                        className="font-serif text-lg font-bold text-ink hover:text-red-soft"
+                        className="font-serif text-lg font-bold text-ink hover:text-teal-deep"
                       >
                         {p.display}
                       </a>
@@ -80,17 +88,19 @@ export function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-deep">
-                    <Clock className="h-4 w-4" aria-hidden="true" />
+                {site.hours !== 'TBD_HOURS' && (
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-deep">
+                      <Clock className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
+                        Hours
+                      </p>
+                      <p className="font-semibold text-ink">{site.hours}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-charcoal">
-                      Hours
-                    </p>
-                    <p className="font-semibold text-ink">{site.hours}</p>
-                  </div>
-                </div>
+                )}
 
                 {site.address && (
                   <div className="flex items-start gap-3">
@@ -130,6 +140,8 @@ export function ContactPage() {
                   </div>
                 </div>
               )}
+
+              <PartnerNote variant="inline" className="mt-5 border-t border-charcoal/10 pt-4 text-xs" />
             </div>
 
             {/* Quick Action Links */}
@@ -141,7 +153,7 @@ export function ContactPage() {
                   className="flex min-h-[48px] items-center gap-3 rounded-xl border border-charcoal/15 bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-teal hover:bg-teal-50/40"
                 >
                   <FileText className="h-4 w-4 text-teal-deep" aria-hidden="true" />
-                  <span>Request a Custom Quote</span>
+                  <span>Request Financing / Consultation</span>
                 </Link>
                 <Link
                   to="/book-consultation"
@@ -155,7 +167,7 @@ export function ContactPage() {
                   className="flex min-h-[48px] items-center gap-3 rounded-xl border border-charcoal/15 bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-teal hover:bg-teal-50/40"
                 >
                   <CreditCard className="h-4 w-4 text-teal-deep" aria-hidden="true" />
-                  <span>Pay an Invoice Online</span>
+                  <span>Open Payment Center</span>
                 </Link>
               </div>
             </div>
@@ -165,8 +177,8 @@ export function ContactPage() {
           <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-glass)] sm:p-10 lg:col-span-7">
             <h2 className="font-serif text-2xl font-bold text-ink">Send a General Inquiry</h2>
             <p className="mt-2 text-sm text-charcoal">
-              Have a question about our restoration services, brokerage division, or billing? Send
-              us a message below.
+              Have a question about financing, vehicle sales or rentals, deal brokering, or billing?
+              Send us a message below.
             </p>
             <div className="mt-6">
               <InquiryForm />

@@ -10,7 +10,7 @@ interface SiteImageProps {
   height?: number;
   className?: string;
   aspectClass?: string;
-  category?: 'restoration' | 'brokerage' | 'facility' | 'global';
+  category?: 'finance' | 'brokerage' | 'facility' | 'global';
   serviceSlug?: string;
   priority?: boolean;
   zoomOnGroupHover?: boolean;
@@ -24,7 +24,7 @@ export function SiteImage({
   height = 533,
   className = '',
   aspectClass = 'aspect-[3/2]',
-  category = 'restoration',
+  category = 'finance',
   serviceSlug,
   priority = false,
   zoomOnGroupHover = false,

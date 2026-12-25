@@ -3,15 +3,15 @@ import type {
   quoteSchema,
   inquirySchema,
   bookingSchema,
-  emergencySchema,
   paymentSchema,
+  paymentNoticeSchema,
 } from './schemas';
 
 export type QuoteInput = z.infer<typeof quoteSchema>;
 export type InquiryInput = z.infer<typeof inquirySchema>;
 export type BookingInput = z.infer<typeof bookingSchema>;
-export type EmergencyInput = z.infer<typeof emergencySchema>;
 export type PaymentInput = z.infer<typeof paymentSchema>;
+export type PaymentNoticeInput = z.infer<typeof paymentNoticeSchema>;
 
 export interface ApiSuccessResponse {
   ok: true;

@@ -1,9 +1,11 @@
-import { CheckCircle2, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { QuoteForm } from '@/components/forms/QuoteForm';
+import { BankTransferDetails } from '@/components/ui/BankTransferDetails';
 import { CTABand } from '@/components/ui/CTABand';
 import { FAQAccordion } from '@/components/ui/FAQAccordion';
 import { PageHero } from '@/components/ui/PageHero';
+import { PartnerNote } from '@/components/ui/PartnerNote';
 import { PhoneLink } from '@/components/ui/PhoneLink';
 import { ProcessSteps } from '@/components/ui/ProcessSteps';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -11,7 +13,7 @@ import { SEO } from '@/components/ui/SEO';
 import { ServiceCard } from '@/components/ui/ServiceCard';
 import { SiteImage } from '@/components/ui/SiteImage';
 import { getPrimaryPhone } from '@/config/site';
-import { BIOHAZARD_SERVICES, getServiceBySlug } from '@/content/services';
+import { getServiceBySlug, SERVICES } from '@/content/services';
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from '@/lib/seo';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -25,7 +27,7 @@ export function ServiceDetailPage() {
   }
 
   const related = service.relatedSlugs
-    .map((s) => BIOHAZARD_SERVICES.find((item) => item.slug === s))
+    .map((s) => SERVICES.find((item) => item.slug === s))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   const breadcrumbs = [
@@ -37,7 +39,7 @@ export function ServiceDetailPage() {
   return (
     <>
       <SEO
-        title={`${service.title} | 24/7 IICRC Remediation | 360 Brokers LLC`}
+        title={`${service.title} | 360 Brokers LLC`}
         description={service.metaDescription}
         path={`/services/${service.slug}`}
         jsonLd={[
@@ -53,32 +55,30 @@ export function ServiceDetailPage() {
 
       <PageHero
         breadcrumbs={breadcrumbs}
-        eyebrow="IICRC-Certified · 24/7 Emergency Response"
+        eyebrow={service.pillar}
         title={service.title}
         description={service.heroPromise}
-        secondaryCtaLabel="Request a Quote"
-        secondaryCtaTo="#service-quote-form"
+        primaryCtaLabel="Request a Consultation"
+        primaryCtaTo="#service-quote-form"
+        backgroundImage={service.imageSrc}
       />
 
-      {/* Main Content + Sticky Desktop Quote Card */}
+      {/* Main Content + Sticky Desktop Consultation Card */}
       <section className="section-pad bg-paper">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          {/* Left Column: Overview, Covers, Discretion, Visual */}
+          {/* Left Column */}
           <div className="space-y-8 lg:col-span-7">
             <SiteImage
               slot={service.imageSlot}
+              src={service.imageSrc}
               alt={service.imageAlt}
-              category="restoration"
               serviceSlug={service.slug}
               aspectClass="aspect-[16/9]"
               priority
             />
 
             <div className="space-y-4">
-              <SectionHeader
-                eyebrow="Service Overview"
-                heading="Thorough, Dignified Remediation"
-              />
+              <SectionHeader eyebrow="Overview" heading={`About ${service.title}`} />
               {service.overviewParagraphs.map((para, i) => (
                 <p key={i} className="text-base leading-relaxed text-charcoal">
                   {para}
@@ -86,28 +86,11 @@ export function ServiceDetailPage() {
               ))}
             </div>
 
-            {/* Discretion & Compassion Note */}
-            <div className="rounded-2xl border border-blue-subtle/20 bg-blue-mist p-6 sm:p-8">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-blue-subtle shadow-xs">
-                  <HeartHandshake className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg font-bold text-ink">
-                    Discretion &amp; Compassion
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-charcoal">
-                    {service.discretionNote}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* What This Service Covers */}
+            {/* What We Offer */}
             <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
-              <h2 className="font-serif text-2xl font-bold text-ink">What This Service Covers</h2>
+              <h2 className="font-serif text-2xl font-bold text-ink">What We Offer</h2>
               <ul className="mt-5 space-y-3">
-                {service.covers.map((item) => (
+                {service.offers.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-deep" aria-hidden="true" />
                     <span>{item}</span>
@@ -116,15 +99,15 @@ export function ServiceDetailPage() {
               </ul>
               <div className="mt-6 flex items-center gap-2 border-t border-charcoal/10 pt-4 text-xs font-semibold text-teal-deep">
                 <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>IICRC Certified in Good Standing · Every situation is different</span>
+                <span>Subject to applicable eligibility, review, and agreement terms</span>
               </div>
             </div>
 
-            {/* When to Call Us */}
+            {/* Who It's For */}
             <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
-              <h2 className="font-serif text-2xl font-bold text-ink">When to Call Us</h2>
+              <h2 className="font-serif text-2xl font-bold text-ink">Who It’s For</h2>
               <ul className="mt-4 space-y-2.5">
-                {service.whenToCall.map((item) => (
+                {service.whoItsFor.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-charcoal">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-deep" aria-hidden="true" />
                     <span>{item}</span>
@@ -132,14 +115,18 @@ export function ServiceDetailPage() {
                 ))}
               </ul>
             </div>
+
+            {service.slug === 'government-contract-brokering' && (
+              <PartnerNote variant="inline" className="pt-1 text-xs sm:text-sm" />
+            )}
           </div>
 
-          {/* Right Column: Sticky Get a Quote Sidebar */}
+          {/* Right Column: Sticky Consultation Sidebar */}
           <aside id="service-quote-form" className="lg:col-span-5">
             <div className="rounded-2xl border border-charcoal/15 bg-white p-6 shadow-[var(--shadow-glass)] sm:p-8 lg:sticky lg:top-24">
               <div className="mb-5 rounded-xl bg-ink-navy p-4 text-white">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">
-                  24/7 Immediate Dispatch
+                  Speak With a Specialist
                 </p>
                 <div className="mt-1">
                   <PhoneLink className="font-serif text-xl font-bold text-white hover:text-teal">
@@ -149,10 +136,10 @@ export function ServiceDetailPage() {
               </div>
 
               <h2 className="font-serif text-xl font-bold text-ink">
-                Request a Quote for {service.shortTitle}
+                Request {service.shortTitle} Consultation
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-charcoal">
-                Confidential intake. Every situation is different—call us or submit below.
+                Confidential intake. Every transaction is structured individually.
               </p>
 
               <div className="mt-5">
@@ -163,10 +150,10 @@ export function ServiceDetailPage() {
         </div>
       </section>
 
-      {/* Our Process */}
+      {/* How It Works */}
       <section className="section-pad bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader eyebrow="Step-by-Step" heading="Our Remediation Process" />
+          <SectionHeader eyebrow="Step-by-Step" heading="How It Works" />
           <div className="mt-10">
             <ProcessSteps
               steps={service.process}
@@ -205,9 +192,33 @@ export function ServiceDetailPage() {
         </section>
       )}
 
+      {/* Ways to Pay (for payment-services and auto-sales-rentals) */}
+      {(service.slug === 'payment-services' || service.slug === 'auto-sales-rentals') && (
+        <section className="section-pad border-t border-charcoal/10 bg-paper">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader
+              eyebrow="Ways to Pay"
+              heading="Pay Online or by ACH Bank Transfer"
+              lead="Use our online Payment Center for card checkout, or submit an ACH transfer directly using the bank details below."
+            />
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/pay"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-navy"
+              >
+                Open Online Payment Center
+              </Link>
+            </div>
+            <div className="mt-6">
+              <BankTransferDetails compact />
+            </div>
+          </div>
+        </section>
+      )}
+
       <CTABand
-        heading={`Need ${service.title} Right Away?`}
-        description="Our dispatch line is open 24/7/365. Call now or request a confidential callback."
+        heading={`Ready to Move Forward With ${service.title}?`}
+        description="Request a confidential consultation or visit our Payment Center to settle an active balance."
         tone="dark"
       />
     </>

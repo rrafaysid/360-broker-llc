@@ -1,0 +1,16 @@
+{
+  "name": "360 Brokers LLC Payment Center",
+  "short_name": "360 Brokers",
+  "description": "Corporate finance, brokerage, and secure online Payment Center for 360 Brokers LLC.",
+  "start_url": "/pay",
+  "display": "standalone",
+  "background_color": "#0E1A24",
+  "theme_color": "#007C87",
+  "icons": [
+    {
+      "src": "/brand/logo-360.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
